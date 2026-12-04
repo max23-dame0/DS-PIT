@@ -11,7 +11,7 @@ rec 18: base   2.49 | LBP-only   2.49 | full   4.70 | gain  -2.20
 rec  2: base   3.57 | LBP-only   3.57 | full   5.02 | gain  -1.44
 rec  8: base   2.01 | LBP-only   2.01 | full   3.77 | gain  -1.76
 --> selected recording 22 (full 3.68 vs base 3.99)
-[saved] D:\小论文\manuscript_JBHI_IEEEtran\revision\audit\method_dev\..\..\..\figures\fig_traj_arms_A2.pdf
+[saved] figures/fig_traj_arms_A2.pdf
 S1 : base   5.94 | LBP-only   5.99 | full   5.12 | gain  +0.82
 S2 : base   6.31 | LBP-only   6.33 | full   5.72 | gain  +0.59
 S3 : base   5.02 | LBP-only   4.98 | full   4.26 | gain  +0.76
@@ -28,4 +28,4 @@ ground-truth field: A (2370990 samples)
 [> In exp_a2_fig_traj_dalia (line 44)] 
 [Warning: Imaginary parts of complex X and/or Y arguments ignored.] 
 [> In exp_a2_fig_traj_dalia (line 44)] 
-[saved] D:\小论文\manuscript_JBHI_IEEEtran\revision\audit\method_dev\..\..\..\figures\fig_traj_arms_A2.pdf
+[saved] figures/fig_traj_arms_A2.pdf

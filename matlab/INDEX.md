@@ -266,7 +266,6 @@ related: []
 | `revision/decision-letter.txt` | 决定信与全部审稿意见原文（33 条） |
 | `REVISION_PLAN.md`、`REVISION_SUMMARY.md`、`REVISION_LOG.md` | 返修台账 |
 | `REVIEWER_RESPONSE_DRAFT.md` | 逐点回复草稿 |
-| `NEED_AUTHOR_DECISION.md`、`MANUAL_ACTIONS.md` | 待作者事项 |
 
 ---
 
@@ -282,7 +281,7 @@ related: []
 | `cache3f/` | 96 MB | `prep_front('dalia',1:6); prep_front('wesad',1:6)` | 前端对照 |
 
 **重建前置条件**：
-1. DaLiA 原始数据已通过 `subst X: D:\小论文\实验代码\PPG-master` 挂载为 `X:` 盘（MATLAB 无法穿透 junction）
+1. DaLiA 原始数据已通过 `subst X: <DSPIT_DATA_ROOT>` 挂载为 `X:` 盘（MATLAB 无法穿透 junction）
 2. 先运行 `build_dalia_act.m` 生成活动标签，否则 `prep_dump2` 会告警并退回全 1
 3. `prep_dump2` 遇同名文件会跳过——**修改源码后需先删除对应缓存**
 
@@ -291,7 +290,7 @@ related: []
 ## F. 复现主结果的完整步骤
 
 ```matlab
-cd('d:/小论文/manuscript_JBHI_IEEEtran/revision/audit/method_dev')
+cd('<REPO_ROOT>/matlab')
 
 % 1) 一次性前置
 build_dalia_act;                      % 生成 DaLiA 活动标签
@@ -330,7 +329,7 @@ verify_ieee_150;                      % -> IEEE v1 1.50036 / 1.54004（需 X:\ �
 | # | 问题 | 影响 |
 |---|---|---|
 | 1 | ~~`main.bbl` 陈旧~~ | ✅ 已解决（2026-09-16 已重跑 `bibtex`） |
-| 2 | `prep_winlen.m`、`verify_ieee_150.m` 的 `X:` 盘依赖 | 需先 `subst X: D:\小论文\实验代码\PPG-master` |
+| 2 | `prep_winlen.m`、`verify_ieee_150.m` 的 `X:` 盘依赖 | 需先 `subst X: <DSPIT_DATA_ROOT>` |
 | 3 | ~~R3-C16 相位声码器消融未做~~ | ✅ 已完成（论文 `tab:fontend_ablation`） |
 | 4 | R1-C02 的 2–3 条近期文献未纳入 | 无法核实作者元数据，不编造（唯一开放写作项） |
 | 5 | ~~质量特征含未来信息~~ | ✅ 现行配置 `q_feat='off'`（固定 σ=2）后该机制已移除；自适应对照的说明见 `PARAMETER_TRANSPARENCY` §四 |

@@ -6,7 +6,7 @@ Checks that all pre-computed experimental logs, CSVs, JSONs, and MCU hardware
 captures in this repository match the exact figures and tables reported in:
   - Main Manuscript (JBHI-01577-2026: "A Dual-Scale Tracking Framework for Robust
     PPG-based Heart Rate Estimation in Daily Life and Exercise")
-  - Supplementary Materials (Sections S1-S6, Tables S1-S8, Figures S1-S3)
+  - Supplementary Materials (Sections S1-S7, Tables S1-S18)
 
 Usage:
     python scripts/verify_paper_results.py
@@ -114,51 +114,51 @@ def run_all_checks() -> VerificationSuite:
         tol=0.01,
     )
 
-    # 3. Main Table IV & Section III-B.2: Unified Cross-Dataset Generalization (matlab/results/a2_core_log.txt)
+    # 3. Main Table III & Section III-B.1: Unified Cross-Dataset Generalization (matlab/results/a2_core_log.txt)
     core_path = ROOT / "matlab" / "results" / "a2_core_log.txt"
     core_txt = core_path.read_text(encoding="utf-8", errors="replace")
     suite.check_float(
-        "Main Table IV: PPG-DaLiA Unified MAE (5.83 BPM)",
+        "Main Table III: PPG-DaLiA Unified MAE (5.83 BPM)",
         extract_regex_float(core_txt, r"######## DALIA ########\s*\[headline\] MAE=([\d.]+)"),
         5.8302,
         tol=0.01,
     )
     suite.check_float(
-        "Main Table IV: PPG-DaLiA Unified SD (2.18 BPM)",
+        "Main Table III: PPG-DaLiA Unified SD (2.18 BPM)",
         extract_regex_float(core_txt, r"######## DALIA ########\s*\[headline\] MAE=[\d.]+ SD=([\d.]+)"),
         2.1847,
         tol=0.01,
     )
     suite.check_float(
-        "Main Table IV: WESAD Unified MAE (5.76 BPM)",
+        "Main Table III: WESAD Unified MAE (5.76 BPM)",
         extract_regex_float(core_txt, r"######## WESAD ########\s*\[headline\] MAE=([\d.]+)"),
         5.7569,
         tol=0.01,
     )
     suite.check_float(
-        "Main Table IV: WESAD Unified SD (3.24 BPM)",
+        "Main Table III: WESAD Unified SD (3.24 BPM)",
         extract_regex_float(core_txt, r"######## WESAD ########\s*\[headline\] MAE=[\d.]+ SD=([\d.]+)"),
         3.2355,
         tol=0.01,
     )
     suite.check_float(
-        "Supp Table S3: IEEE SPC Unified Zero-Retuning All-23 MAE (6.77 BPM)",
+        "Supp Table S6: IEEE SPC Unified Zero-Retuning All-23 MAE (6.77 BPM)",
         extract_regex_float(core_txt, r"ALL23\s+n=23 MAE=([\d.]+)"),
         6.7659,
         tol=0.01,
     )
 
-    # 4. Supp Section S2.1: 2x2 Prior Factorial on IEEE SPC (matlab/results/ieee_prior_split_log.txt)
+    # 4. Supp Section S1: Transition-Prior Diagnostic on IEEE SPC (matlab/results/ieee_prior_split_log.txt)
     prior_path = ROOT / "matlab" / "results" / "ieee_prior_split_log.txt"
     prior_txt = prior_path.read_text(encoding="utf-8", errors="replace")
     suite.check_float(
-        "Supp Section S2.1: Empirical LOXO kernel without causal moving average (16.49 BPM)",
+        "Supp Section S1: Empirical LOXO kernel without causal moving average (16.49 BPM)",
         extract_regex_float(prior_txt, r"v1 config : truth-kernel \+ band 1\.0-3\.0, no taper\s+MAE=([\d.]+)"),
         16.4921,
         tol=0.01,
     )
     suite.check_float(
-        "Supp Section S2.1: Analytic kernel on [1.0, 3.0] Hz without taper (5.28 BPM)",
+        "Supp Section S1: Analytic kernel on [1.0, 3.0] Hz without taper (5.28 BPM)",
         extract_regex_float(prior_txt, r"analytic\s+\+ band 1\.0-3\.0, no taper\s+MAE=([\d.]+)"),
         5.2779,
         tol=0.01,
@@ -202,33 +202,33 @@ def run_all_checks() -> VerificationSuite:
         tol=0.02,
     )
 
-    # 6. Main Fig. 7 & Section III-D: Representative Trajectory Cases (matlab/results/a2_fig_traj_arms_log.txt)
+    # 6. Main Fig. 5 & Section III-C: Representative Trajectory Cases (matlab/results/a2_fig_traj_arms_log.txt)
     traj_path = ROOT / "matlab" / "results" / "a2_fig_traj_arms_log.txt"
     traj_txt = traj_path.read_text(encoding="utf-8", errors="replace")
     suite.check_float(
-        "Main Fig. 7(b): PPG-DaLiA S5 Baseline+SSC MAE (21.11 BPM)",
+        "Main Fig. 5(b): PPG-DaLiA S5 Baseline+SSC MAE (21.11 BPM)",
         extract_regex_float(traj_txt, r"S5\s*:\s*base\s+([\d.]+)"),
         21.11,
         tol=0.02,
     )
     suite.check_float(
-        "Main Fig. 7(b): PPG-DaLiA S5 Full DS-PIT MAE (5.22 BPM)",
+        "Main Fig. 5(c): PPG-DaLiA S5 Full DS-PIT MAE (5.22 BPM)",
         extract_regex_float(traj_txt, r"S5\s*:\s*base\s+[\d.]+\s*\|\s*LBP-only\s+[\d.]+\s*\|\s*full\s+([\d.]+)"),
         5.22,
         tol=0.02,
     )
 
-    # 7. Main Fig. 8, Section III-E & Supp Tables S2, S4, S5, S7, S8 (a2_tables_log.txt, a2_nestedcv_log.txt, a2_extra_log.txt)
+    # 7. Main Fig. 7-8, Section III-D-E & Supp Tables S2, S7, S9, S12 (a2_tables_log.txt, a2_nestedcv_log.txt, a2_extra_log.txt)
     tab_path = ROOT / "matlab" / "results" / "a2_tables_log.txt"
     tab_txt = tab_path.read_text(encoding="utf-8", errors="replace")
     suite.check_float(
-        "Main Section III-C: PPG-DaLiA Removing Second Wiener Filter MAE (31.82 BPM)",
+        "Main Section II-B.1 & Supp Table S2: PPG-DaLiA Removing Second Branch MAE (31.82 BPM)",
         extract_regex_float(tab_txt, r"- second Wiener\s+MAE=([\d.]+)"),
         31.8201,
         tol=0.02,
     )
     suite.check_float(
-        "Supp Table S4: PPG-DaLiA Zero-Lag (D=1, 0s) MAE (6.34 BPM)",
+        "Supp Table S7: PPG-DaLiA Zero-Lag (D=1, 0s) MAE (6.34 BPM)",
         extract_regex_float(tab_txt, r"D=\s*1 wait=\s*0s MAE=([\d.]+)"),
         6.3358,
         tol=0.02,
@@ -237,13 +237,13 @@ def run_all_checks() -> VerificationSuite:
     ncv_path = ROOT / "matlab" / "results" / "a2_nestedcv_log.txt"
     ncv_txt = ncv_path.read_text(encoding="utf-8", errors="replace")
     suite.check_float(
-        "Main Section III-E & Supp Table S2: PPG-DaLiA Nested-CV Outer Mean MAE (5.86 BPM)",
+        "Main Section III-A & Supp Table S9: PPG-DaLiA Nested-CV Outer Mean MAE (5.86 BPM)",
         extract_regex_float(ncv_txt, r"DALIA.*?nested CV \(outer\) mean=([\d.]+)"),
         5.860,
         tol=0.02,
     )
     suite.check_float(
-        "Main Section III-E & Supp Table S2: WESAD Nested-CV Outer Mean MAE (6.42 BPM)",
+        "Main Section III-A & Supp Table S9: WESAD Nested-CV Outer Mean MAE (6.42 BPM)",
         extract_regex_float(ncv_txt, r"WESAD.*?nested CV \(outer\) mean=([\d.]+)"),
         6.416,
         tol=0.02,
@@ -252,69 +252,69 @@ def run_all_checks() -> VerificationSuite:
     extra_path = ROOT / "matlab" / "results" / "a2_extra_log.txt"
     extra_txt = extra_path.read_text(encoding="utf-8", errors="replace")
     suite.check_float(
-        "Main Section III-E & Supp Table S8: PPG-DaLiA Stairs MAE (16.49 BPM)",
+        "Main Section III-E & Supp Table S12: PPG-DaLiA Stairs MAE (16.49 BPM)",
         extract_regex_float(extra_txt, r"Stairs\s+n=\s*\d+\s+share=\s*[\d.]+%\s+MAE=\s*([\d.]+)"),
         16.493,
         tol=0.02,
     )
     suite.check_float(
-        "Main Section III-E & Supp Table S8: WESAD Stress MAE (13.85 BPM)",
+        "Main Section III-E & Supp Table S12: WESAD Stress MAE (13.85 BPM)",
         extract_regex_float(extra_txt, r"Stress\s+n=\s*\d+\s+share=\s*[\d.]+%\s+MAE=\s*([\d.]+)"),
         13.849,
         tol=0.02,
     )
 
-    # 8. Supp Section S1.1: 25-Hz vs. 125-Hz IEEE SPC Control (supplementary_controls/ieee25_control/results.json)
+    # 8. Supp Section S5 & Table S16: 25-Hz vs. 125-Hz IEEE SPC Control (supplementary_controls/ieee25_control/results.json)
     ieee25_path = ROOT / "supplementary_controls" / "ieee25_control" / "results.json"
     ieee25_data = json.loads(ieee25_path.read_text(encoding="utf-8"))
     suite.check_float(
-        "Supp Section S1.1: IEEE SPC 25-Hz All-23 MAE (6.76 BPM)",
+        "Supp Section S5 & Table S16: IEEE SPC 25-Hz All-23 MAE (6.76 BPM)",
         float(ieee25_data["splits"]["ALL23"]["mae_mean_25hz"]),
         6.7579,
         tol=0.01,
     )
     suite.check_float(
-        "Supp Section S1.1: IEEE SPC 125-Hz All-23 MAE (6.77 BPM)",
+        "Supp Section S5 & Table S16: IEEE SPC 125-Hz All-23 MAE (6.77 BPM)",
         float(ieee25_data["splits"]["ALL23"]["mae_mean_125hz"]),
         6.7659,
         tol=0.01,
     )
     suite.check_float(
-        "Supp Section S1.1: IEEE SPC 25-Hz vs 125-Hz Delta (-0.01 BPM)",
+        "Supp Section S5 & Table S16: IEEE SPC 25-Hz vs 125-Hz Delta (-0.01 BPM)",
         float(ieee25_data["splits"]["ALL23"]["delta_mean_25minus125"]),
         -0.0080,
         tol=0.005,
     )
 
-    # 9. Main Section III-F & Supp Section S6: Embedded STM32F103 Cortex-M3 Profiling
+    # 9. Main Section III-B.2 & Supp Table S11: Embedded STM32F103 R1 Standalone Kernel Profiling
     mcu_path = ROOT / "embedded_cortex_m3" / "results" / "mcu_check_summary.txt"
     mcu_txt = mcu_path.read_text(encoding="utf-8", errors="replace")
     suite.check_float(
-        "Main Section III-F & Supp Section S6: STM32F103 Dense K^2 Mean Cycles (4,733,299.4)",
+        "Supp Section S2 & S7: STM32F103 Dense K^2 Mean Cycles (4,733,299.4)",
         extract_regex_float(mcu_txt, r"dense K\^2 ---\s*cycles:.*?mean=([\d.]+)"),
         4733299.4,
         tol=1.0,
     )
     suite.check_float(
-        "Main Section III-F & Supp Section S6: STM32F103 Dense K^2 Mean Latency (65.740 ms)",
+        "Supp Section S2 & S7: STM32F103 Dense K^2 Mean Latency (65.740 ms)",
         extract_regex_float(mcu_txt, r"dense K\^2 ---.*?time\s*:.*?mean=([\d.]+)\s*ms"),
         65.740,
         tol=0.01,
     )
     suite.check_float(
-        "Main Section III-F & Supp Section S6: STM32F103 Banded K*W Mean Cycles (423,853.8)",
+        "Main Table IV & Section III-B.2: STM32F103 Banded K*W Mean Cycles (423,853.8)",
         extract_regex_float(mcu_txt, r"banded K\*W \(W=13\) ---\s*cycles:.*?mean=([\d.]+)"),
         423853.8,
         tol=1.0,
     )
     suite.check_float(
-        "Main Section III-F & Supp Section S6: STM32F103 Banded K*W Mean Latency (5.887 ms)",
+        "Main Table IV & Section III-B.2: STM32F103 Banded K*W Mean Latency (5.887 ms)",
         extract_regex_float(mcu_txt, r"banded K\*W \(W=13\) ---.*?time\s*:.*?mean=([\d.]+)\s*ms"),
         5.887,
         tol=0.01,
     )
     suite.check_float(
-        "Main Section III-F & Supp Section S6: STM32F103 Dense/Banded Speedup Ratio (11.17x)",
+        "Main Section III-B.2 & Supp Table S11: STM32F103 Dense/Banded Speedup Ratio (11.17x)",
         extract_regex_float(mcu_txt, r"dense/banded mean-cycle ratio =\s*([\d.]+)"),
         11.17,
         tol=0.01,

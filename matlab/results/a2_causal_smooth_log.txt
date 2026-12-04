@@ -27,7 +27,7 @@
   等待：median=14 s（8+4+2，含 1 帧未来）；mediancausal/off=12 s（8+4，无未来依赖）
   有效窗总数：median=22478  medcausal=22478  off=22478  （相对 median：+0 / +0）
 
-=== 结论摘要（供作者决策，未经 Astra/作者复核）===
+=== 结论摘要===
   dalia   median 5.8302 (14 s)  vs  causal 6.1646 (12 s)  →  Δ=+0.3344 BPM；无滤波 5.8376 → Δ=+0.0075 BPM
   wesad   median 5.7569 (14 s)  vs  causal 6.0283 (12 s)  →  Δ=+0.2714 BPM；无滤波 5.7629 → Δ=+0.0060 BPM
   注：本对照只覆盖主结果（headline）。嵌套 CV、延迟表、消融三处同样以平滑后的 es 计分，

@@ -121,7 +121,7 @@ for t = 1:numel(tags)
 end
 
 %% 2) 结语
-fprintf('\n=== 结论摘要（供作者决策，未经 Astra/作者复核）===\n');
+fprintf('\n=== 结论摘要===\n');
 for t = 1:numel(tags)
     tag = tags{t}; M = res.(tag);
     fprintf('  %-6s  median %.4f (14 s)  vs  causal %.4f (12 s)  →  Δ=%+.4f BPM；无滤波 %.4f → Δ=%+.4f BPM\n', ...

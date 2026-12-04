@@ -14,7 +14,7 @@ catch err
     rec.error_identifier = err.identifier;
     rec.error_message = err.message;
     rec.error_stack = err.stack;
-    fid = fopen('D:/小论文/manuscript_JBHI_IEEEtran/revision/audit/pv_factorial_v4_20261004/dalia_A/results.json', 'w');
+    fid = fopen('dalia_A/results.json', 'w');
     if fid < 0
         error('PVF: cannot open results json');
     end
@@ -65,7 +65,7 @@ if exist('exe_time', 'var') && ~isempty(exe_time)
     rec.exe_time_s = exe_time;
 end
 
-fid = fopen('D:/小论文/manuscript_JBHI_IEEEtran/revision/audit/pv_factorial_v4_20261004/dalia_A/results.json', 'w');
+fid = fopen('dalia_A/results.json', 'w');
 if fid < 0
     error('PVF: cannot open results json');
 end

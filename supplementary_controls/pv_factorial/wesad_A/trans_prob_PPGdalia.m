@@ -16,7 +16,7 @@ for idnb = rangeID
     % === 修改点 2: 更新路径逻辑 ===
     % 直接指向我们新生成的 PPG-dalia/BPM_data 文件夹
     % 假设 Python 生成的文件名为 SX_BPMtrace.mat，变量名为 BPM0
-    fpath = ['D:/小论文/实验代码/PPG-master/PPG-dalia\BPM_data\' IDData{idnb} '_BPMtrace.mat'];
+    fpath = ['<DSPIT_DATA_ROOT>/PPG-dalia\BPM_data\' IDData{idnb} '_BPMtrace.mat'];
     
     if exist(fpath, 'file')
         gt_data = load(fpath);

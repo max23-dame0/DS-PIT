@@ -50,12 +50,12 @@ for idnb = 1 : allD
         error(['数据集' IDData{idnb} '：trans_full维度错误！请检查基准FreqRange生成逻辑']);
     end
 
-    gt_data = load(['D:/小论文/实验代码/PPG-master/PPG-dalia\BPM_data\' IDData{idnb} '_BPMtrace.mat']);
+    gt_data = load(['<DSPIT_DATA_ROOT>/PPG-dalia\BPM_data\' IDData{idnb} '_BPMtrace.mat']);
     current_BPM0 = gt_data.BPM0;
 
     % -------------------------- 重新加载完整数据（避免临时变量覆盖） --------------------------
     clear sig temp_data temp_PPG1 temp_PPG2 temp_PPG_ave temp_PPG_FFT temp_FreqRange_full;
-    load(['D:/小论文/实验代码/PPG-master/PPG-dalia\PPG_data\' IDData{idnb} '.mat']); 
+    load(['<DSPIT_DATA_ROOT>/PPG-dalia\PPG_data\' IDData{idnb} '.mat']); 
     % 确定通道索引 (对应 Python 脚本中的 sig 矩阵行序)
     % Row 1: PPG1, Row 2: PPG2(Copy), Row 3-5: ACC
     ch1 = 1; % PPG1
@@ -579,7 +579,7 @@ for idnb = 1 : allD
     end
 
     % -------------------------- 10. 加载Ground Truth并计算误差（与离线版一致） --------------------------
-    load(['D:/小论文/实验代码/PPG-master/PPG-dalia\BPM_data\' IDData{idnb} '_BPMtrace.mat']);
+    load(['<DSPIT_DATA_ROOT>/PPG-dalia\BPM_data\' IDData{idnb} '_BPMtrace.mat']);
     
     % 10.1 滑动平均平滑在线结果（与离线版一致，4点平均）
     BPM_est_online_smoothed = moving(BPM_est_online, 4);

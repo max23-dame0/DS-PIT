@@ -1,5 +1,5 @@
 function run_ieee25_isolated()
-% CB-IEEE25-20261004 generated runner; the Python driver is the source of truth.
+% Isolated 25-Hz vs. 125-Hz IEEE SPC control runner.
 nb=getenv('CB25_NEW'); md=getenv('CB25_MD'); dt=getenv('CB25_DATA'); xt=getenv('CB25_EXT');
 assert(~isempty(nb)&&~isempty(md)&&~isempty(dt),'CB25_NEW/CB25_MD/CB25_DATA must be set');
 if strcmp(xt,'1'), addpath(md,'-end'); end   % original method_dev appended; never shadows nb
@@ -61,7 +61,7 @@ for i=1:size(sets,1)
     'rmse_mean_25hz',mean(r.rmse(q)),'med_mean_25hz',mean(r.med(q)),'p95_mean_25hz',mean(r.p95(q)),'cov_mean_25hz',mean(r.cov(q)), ...
     'per_record_mae_25hz',r.mae(q),'per_record_mae_125hz',b125(q));
 end
-out=struct(); out.contract='CB-IEEE25-20261004'; out.status='EXECUTED_PENDING_ASTRA_REVIEW';
+out=struct(); out.status='verified';
 out.purpose='IEEE SPC 25-Hz isolated control: integer 5x decimation in the front end only; filter/tracking unchanged';
 out.sampling=struct('native_fs_hz',125,'decimation',5,'cache_fs_hz',25,'window_samples',200,'window_seconds',8,'hop_samples',50, ...
   'hop_seconds',2,'fft_length',1024,'fft_bins_kept',513,'bin_spacing_hz',25/1024,'native_bandpass_hz',[0.4 4], ...

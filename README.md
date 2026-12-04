@@ -72,19 +72,19 @@ DS-PIT/
 │  ├─ ds5.m                          # Core DS-PIT tracker & ablation engine
 │  ├─ a2_cfg.m                       # Frozen unified parameter configuration (Table II)
 │  ├─ prep_dump2.m / prep_ieee.m     # Dataset preprocessing & spectral cache builders
-│  ├─ prep_winlen.m                  # Window-length sensitivity cache builder (6s, 8s, 10s, 12s)
+│  ├─ prep_winlen.m                  # Window-length sensitivity cache builder (4s, 6s, 8s)
 │  ├─ build_dalia_act.m              # PPG-DaLiA activity label alignment helper
 │  ├─ exp_table1_stats.m             # Main Table I dataset & HR distribution statistics
-│  ├─ exp_a2_core.m                  # Main Table IV & Supp Table S3 headline cross-dataset metrics
+│  ├─ exp_a2_core.m                  # Main Table III & Supp Table S6 headline cross-dataset metrics
 │  ├─ exp_a2_fig_boxplot.m           # Main Fig. 6 four-arm factorial ablation (Baseline, +SSC, +LBP, Full)
-│  ├─ exp_a2_fig_traj_arms.m         # Main Fig. 7 representative trajectory comparisons
-│  ├─ exp_a2_fig_sens.m              # Main Fig. 8 sensitivity to sigma_SSC and fixed lag D
-│  ├─ exp_a2_tables.m                # Supp Tables S4, S5, S7 & Section III-C/E ablations
-│  ├─ exp_a2_extra.m                 # Supp Tables S6, S8 (3-axis ACC & activity-stratified MAE)
-│  ├─ exp_a2_nestedcv.m              # Supp Table S2 Leave-One-Subject-Out nested cross-validation
-│  ├─ exp_ieee_prior_split.m         # Supp Section S2.1 2x2 transition-prior vs. support factorial
-│  ├─ exp_lbp_temp_t3.m              # Supp Section S2.2 dynamic temperature tau_t significance test
-│  ├─ exp_a2_heatmap.m               # Supp Fig. S1 2D hyperparameter surface (f_min x W_taper)
+│  ├─ exp_a2_fig_traj_arms.m         # Main Fig. 5 representative trajectory comparisons (DaLiA S5)
+│  ├─ exp_a2_fig_sens.m              # Main Fig. 7 sensitivity to sigma_SSC and fixed lag D
+│  ├─ exp_a2_tables.m                # Supp Tables S2, S7, S14 & Section II-C/III-D ablations
+│  ├─ exp_a2_extra.m                 # Supp Tables S1, S12 (3-axis ACC & activity-stratified MAE)
+│  ├─ exp_a2_nestedcv.m              # Supp Table S9 Leave-One-Subject-Out nested cross-validation
+│  ├─ exp_ieee_prior_split.m         # Supp Section S1 2x2 transition-prior vs. support factorial
+│  ├─ exp_lbp_temp_t3.m              # Supp Section S1 / Table S4 dynamic temperature tau_t contrast
+│  ├─ exp_a2_heatmap.m               # Supp Sec. S2 / Main Fig. 8 activity-by-HR error heatmap
 │  └─ results/                       # Pre-computed .mat outputs, execution logs, and CSV tables
 │
 ├─ ieee_spc_standard/                # Standard IEEE SPC 2015 competition protocol (Main Table III)
@@ -94,8 +94,8 @@ DS-PIT/
 │  └─ Results/                       # Saved per-recording predictions (Result_1.mat .. Result_23.mat)
 │
 ├─ supplementary_controls/           # Isolated supplementary control experiments
-│  ├─ ieee25_control/                # Supp Section S1.1: 25-Hz vs. 125-Hz sampling rate control
-│  └─ pv_factorial/                  # Supp Section S3 & Table S5: Phase Vocoder 2x2 factorial
+│  ├─ ieee25_control/                # Supp Section S5 / Table S16: 25-Hz vs. 125-Hz sampling rate control
+│  └─ pv_factorial/                  # Supp Section S4 & Tables S14-S15: Phase Vocoder 2x2 factorial
 │
 ├─ embedded_cortex_m3/               # R1 standalone tau_t=1 raw Viterbi kernel (5.89 ms, 3.2 kB RAM)
 │  ├─ fw/                            # Bare-metal C99 kernel (main.c, startup.c, stm32f103.ld, Makefile)
@@ -137,7 +137,7 @@ python scripts/verify_paper_results.py
 python -m unittest discover -s tests -v
 ```
 
-- `scripts/verify_paper_results.py` checks **53 headline metrics** across Main Tables I, III, IV, Main Figs. 6–8, Main Sections III-B through III-F, Supplementary Sections S1–S7 (Tables S17–S18), and the STM32F103 end-to-end `float32`/`Q31` + 30-subject hardware captures against the saved experimental outputs (`53 passed, 0 failed`).
+- `scripts/verify_paper_results.py` checks **53 headline metrics** across Main Tables I–IV, Main Figs. 5–8, Main Sections III-B through III-F, Supplementary Sections S1–S7 (Tables S1–S18), and the STM32F103 end-to-end `float32`/`Q31` + 30-subject hardware captures against the saved experimental outputs (`53 passed, 0 failed`).
 - `unittest discover` runs **18 unit and reproducibility tests** verifying the exact sign-flip permutation engine, Holm-Bonferroni step-down correction, cluster bootstrap confidence intervals, and paper-to-log numerical identity.
 
 ### B. Live MATLAB Reproduction
@@ -157,22 +157,22 @@ run_all_experiments('recompute_all') % Re-executes all experiment drivers and re
 | **Main Table I** | Dataset characteristics & HR distribution ($<60$ / $>180$ BPM share) | `matlab/exp_table1_stats.m` | `matlab/results/table1_stats_log.txt` |
 | **Main Table II** | Unified frozen hyperparameter table | `matlab/a2_cfg.m` | `matlab/a2_cfg.m` |
 | **Main Table III & Sec. III-B.1** | IEEE SPC 2015 standard competition benchmark ($0.78 / 2.10 / 2.16 / 1.50$ BPM) | `ieee_spc_standard/WFPV_OVD_PISC.m` | `ieee_spc_standard/results_v1_summary.txt` |
-| **Main Table IV & Sec. III-B.2** | Unified generalization on PPG-DaLiA ($5.83 \pm 2.18$) & WESAD ($5.76 \pm 3.24$) | `matlab/exp_a2_core.m` | `matlab/results/a2_core_log.txt` |
+| **Main Table III & Sec. III-B.1** | Unified generalization on PPG-DaLiA ($5.83 \pm 2.18$) & WESAD ($5.76 \pm 3.24$) | `matlab/exp_a2_core.m` | `matlab/results/a2_core_log.txt` |
 | **Main Fig. 6 & Sec. III-C** | Four-arm factorial ablation (Baseline, +SSC, +LBP, Full DS-PIT) | `matlab/exp_a2_fig_boxplot.m` | `matlab/results/a2_fig_boxplot_macro_lbp_log.txt` |
-| **Main Fig. 7 & Sec. III-D** | Representative HR tracking trajectories (IEEE SPC Rec. 22 & PPG-DaLiA S5) | `matlab/exp_a2_fig_traj_arms.m` | `matlab/results/a2_fig_traj_arms_log.txt` |
-| **Main Fig. 8 & Sec. III-E** | Sensitivity to transition bandwidth $\sigma_{\text{SSC}}$ & smoother lag $D$ | `matlab/exp_a2_fig_sens.m` | `matlab/results/a2_tables_log.txt` |
-| **Main Sec. III-F & Supp Sec. S6** | STM32F103 R1 standalone $\tau_t=1$ raw Viterbi decoder profiling | `embedded_cortex_m3/check_results.py` | `embedded_cortex_m3/results/mcu_check_summary.txt` |
+| **Main Fig. 5 & Sec. III-C** | Representative HR tracking trajectory (PPG-DaLiA Subject S5) | `matlab/exp_a2_fig_traj_arms.m` | `matlab/results/a2_fig_traj_arms_log.txt` |
+| **Main Fig. 7 & Sec. III-D** | Sensitivity to transition bandwidth $\sigma_{\text{SSC}}$ & smoother lag $D$ | `matlab/exp_a2_fig_sens.m` | `matlab/results/a2_tables_log.txt` |
+| **Main Table IV, Sec. III-B.2 & Supp Table S11** | STM32F103 R1 standalone $\tau_t=1$ raw Viterbi decoder profiling | `embedded_cortex_m3/check_results.py` | `embedded_cortex_m3/results/mcu_check_summary.txt` |
 | **Main Table IV, Sec. III-B.2 & Supp Table S17** | R2 complete S1–S6 STM32F103 profiling (`float32` 208.4 ms vs. `Q31` 27.1 ms, 7.70x) | `embedded_e2e_float32/analyze_e2e.py`, `embedded_e2e_q31_opt/analyze_e2e_opt.py` | `embedded_e2e_*/results/results_summary_e2e*.json` |
 | **Supp Sec. S7 & Table S18** | Full 30-subject host C99 parity (`5.82/5.76 BPM`) & STM32F103 30-subj/4.25-h runs | `embedded_e2e_q31_opt/host_test/eval_full30.py`, `analyze_q31_enriched.py` | `full30_host_eval.json`, `results_summary_q31_enriched.json` |
-| **Supp Sec. S1.1** | Isolated 25-Hz vs. 125-Hz sampling rate control on IEEE SPC | `supplementary_controls/ieee25_control/run_ieee25_isolated.m` | `supplementary_controls/ieee25_control/results.json` |
-| **Supp Sec. S1.2** | Window length sensitivity ($6, 8, 10, 12\text{ s}$) on PPG-DaLiA & WESAD | `matlab/prep_winlen.m` | `matlab/results/SUPPLEMENTARY_STATISTICS_20261007.csv` |
-| **Supp Sec. S2.1 & Table S3** | $2 \times 2$ transition prior vs. spectral support factorial on IEEE SPC | `matlab/exp_ieee_prior_split.m` | `matlab/results/ieee_prior_split_log.txt` |
-| **Supp Sec. S2.2 & Fig. S1** | Dynamic temperature $\tau_t$ contrast & $f_{\min} \times W_{\text{taper}}$ surface | `matlab/exp_lbp_temp_t3.m`, `exp_a2_heatmap.m` | `matlab/results/lbp_temp_t3_log.txt` |
-| **Supp Table S2** | Leave-One-Subject-Out (LOSO) nested cross-validation ($12 \times 15$ grid) | `matlab/exp_a2_nestedcv.m` | `matlab/results/a2_nestedcv_log.txt` |
-| **Supp Table S4** | Causal fixed-lag latency sweep ($D \in \{1,2,3,4,6,10,15\}$) & causal smoothers | `matlab/exp_a2_tables.m`, `exp_a2_causal_smooth.m` | `matlab/results/a2_tables_log.txt` |
-| **Supp Sec. S3 & Table S5** | Cascaded Wiener filter ablation & Phase Vocoder $2 \times 2$ factorial | `matlab/exp_a2_tables.m`, `scripts/four_arm_stats.py` | `supplementary_controls/pv_factorial/` |
-| **Supp Table S6** | Tri-axial accelerometer reference channel ablation ($x, y, z, \text{PC1}, \text{sum}$) | `matlab/exp_a2_extra.m` | `matlab/results/a2_extra_log.txt` |
-| **Supp Table S8 & Figs. S2–S3** | Activity-stratified & HR-band / motion-quartile error breakdown | `matlab/exp_a2_extra.m`, `exp_a2_core.m` | `matlab/results/a2_extra_log.txt`, `a2_core_log.txt` |
+| **Supp Sec. S5 & Table S16** | Isolated 25-Hz vs. 125-Hz sampling rate control on IEEE SPC | `supplementary_controls/ieee25_control/run_ieee25_isolated.m` | `supplementary_controls/ieee25_control/results.json` |
+| **Supp Sec. S6** | Earlier window-length sensitivity ($4, 6, 8\text{ s}$) on PPG-DaLiA & WESAD | `matlab/prep_winlen.m` | `matlab/results/SUPPLEMENTARY_STATISTICS_20261007.csv` |
+| **Supp Sec. S1 & Table S3** | Transition prior / acceptance-gate checks on IEEE SPC, DaLiA & WESAD | `matlab/exp_ieee_prior_split.m` | `matlab/results/ieee_prior_split_log.txt` |
+| **Supp Sec. S1 & Table S4** | Dynamic temperature $\tau_t$ contrast & exploratory families | `matlab/exp_lbp_temp_t3.m` | `matlab/results/lbp_temp_t3_log.txt` |
+| **Supp Table S9** | Leave-One-Subject-Out (LOSO) nested cross-validation ($12 \times 15$ grid) | `matlab/exp_a2_nestedcv.m` | `matlab/results/a2_nestedcv_log.txt` |
+| **Supp Table S7** | Causal fixed-lag latency sweep ($D \in \{1,2,3,4,6,10,15\}$) & causal smoothers | `matlab/exp_a2_tables.m`, `exp_a2_causal_smooth.m` | `matlab/results/a2_tables_log.txt` |
+| **Supp Sec. S4 & Tables S14--S15** | Cascaded ratio filter ablation & Phase Vocoder $2 \times 2$ factorial | `matlab/exp_a2_tables.m`, `scripts/four_arm_stats.py` | `supplementary_controls/pv_factorial/` |
+| **Supp Table S1** | Tri-axial accelerometer reference channel ablation ($x, y, z, \text{PC1}, \text{sum}$) | `matlab/exp_a2_extra.m` | `matlab/results/a2_extra_log.txt` |
+| **Main Fig. 8 & Supp Table S12** | Activity-stratified & HR-band / motion-quartile error breakdown | `matlab/exp_a2_extra.m`, `exp_a2_core.m` | `matlab/results/a2_extra_log.txt`, `a2_core_log.txt` |
 
 ---
 

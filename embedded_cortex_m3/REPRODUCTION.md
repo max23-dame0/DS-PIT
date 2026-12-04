@@ -47,7 +47,7 @@ author: "返修会话产出"
 | arm-none-eabi-gcc | 14.2.Rel1 | `winget install Arm.GnuArmEmbeddedToolchain` | PATH：`C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\14.2 rel1\bin` |
 | ST-Link 驱动 | Zadig 2.9 → WinUSB | `winget install akeo.ie.Zadig` | 首次需在 Zadig 选 `STM32 STLink` 装 WinUSB |
 | Python | 3.12（`py -3` 或完整解释器路径） | 系统已装 | `py` 启动器会打印 "Could not find platform independent libraries"——无害 |
-| MATLAB（仅 L3） | 本机 `D:\matlab\bin\matlab.exe` | — | 需要 `revision/audit/method_dev/` 与本地 `cache2/` |
+| MATLAB（仅 L3） | 本机 `matlab` | — | 需要 `revision/audit/method_dev/` 与本地 `cache2/` |
 
 ## 3. L1：结果级复现（无硬件，约 10 秒）
 
@@ -106,10 +106,10 @@ Get-FileHash results\matrix\replay.bin, results\matrix\f72w13_r1.bin -Algorithm 
 
 ```powershell
 # 5.1 导出（含 headline 复现门槛：dalia 5.9584 / wesad 5.7836）
-D:\matlab\bin\matlab.exe -batch "cd('d:/小论文/manuscript_JBHI_IEEEtran/revision/audit/embedded_mcu_20260921'); exp_export_mcu"
-D:\matlab\bin\matlab.exe -batch "cd('d:/小论文/manuscript_JBHI_IEEEtran/revision/audit/embedded_mcu_20260921'); exp_export_extra"
-D:\matlab\bin\matlab.exe -batch "cd('d:/小论文/manuscript_JBHI_IEEEtran/revision/audit/embedded_mcu_20260921'); exp_export_extra2"
-D:\matlab\bin\matlab.exe -batch "cd('d:/小论文/manuscript_JBHI_IEEEtran/revision/audit/embedded_mcu_20260921'); gen_mcu_tables"
+matlab -batch "exp_export_mcu"
+matlab -batch "exp_export_extra"
+matlab -batch "exp_export_extra2"
+matlab -batch "gen_mcu_tables"
 
 # 5.2 切出固件数据（示例：S1 前 256 窗）
 py -3 build_data.py results/mcu_logL_s1.bin 0 256 161 fw/win_data.bin

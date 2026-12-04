@@ -47,7 +47,7 @@ related:
 
 ```powershell
 # 例：协议内核
-D:\matlab\bin\matlab.exe -batch "cd('d:/小论文/manuscript_JBHI_IEEEtran/revision/audit/v1_repro_20260920'); fid=fopen('v1_opts.txt','w'); fprintf(fid,'kernel=%s\nksrc=%s\n','','train'); fclose(fid); WFPV_OVD_PISC"
+matlab -batch "fid=fopen('v1_opts.txt','w'); fprintf(fid,'kernel=%s\nksrc=%s\n','','train'); fclose(fid); WFPV_OVD_PISC"
 ```
 
 ## 4. 对参考实现的改动清单（仅本副本，`external/` 未动）

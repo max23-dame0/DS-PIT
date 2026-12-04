@@ -5,7 +5,7 @@ function build_dalia_act()
 %   5 Driving 6 Lunch 7 Walking 8 Working 9 Transition/其它
 % 窗定义：BPM0 为 0.5 Hz，第 k 个窗对应第 k 个 2 s 步，即秒区间 [(k-1)*2, k*2)
 root = fileparts(mfilename('fullpath'));
-src = 'D:\小论文\实验代码\PPG-master\PPG_FieldStudy';
+src = fullfile(getenv('DSPIT_DATA_ROOT'), 'PPG-DaLiA');
 map = struct('BASELINE', 1, 'STAIRS', 2, 'SOCCER', 3, 'CYCLING', 4, 'DRIVING', 5, ...
     'LUNCH', 6, 'WALKING', 7, 'WORKING', 8, 'NO_ACTIVITY', 9);
 A = cell(1, 15);

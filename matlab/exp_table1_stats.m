@@ -16,7 +16,7 @@ resdir = fullfile(root, 'results');
 if ~exist(resdir, 'dir'), mkdir(resdir); end
 diary(fullfile(resdir, 'table1_stats_log.txt')); diary on;
 fprintf('[exp_table1_stats] %s\n', datestr(now, 'yyyy-mm-dd HH:MM:SS'));
-base = 'D:\小论文\实验代码\PPG-master\all_data';
+base = fullfile(getenv('DSPIT_DATA_ROOT'), 'ieee_spc');
 fprintf('\n===== IEEE SPC =====\n');
 fprintf('%-30s %7s %8s %8s %8s\n', 'record', 'n', 'mean', 'min', 'max');
 tr = []; te = [];

@@ -6,9 +6,9 @@ param(
     [int]$WaitSec = 32
 )
 $ErrorActionPreference = "Continue"
-$env:Path = "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\14.2 rel1\bin;" + $env:Path
-$ocd = "C:\Users\Administrator\AppData\Local\Microsoft\WinGet\Packages\xpack-dev-tools.openocd-xpack_Microsoft.Winget.Source_8wekyb3d8bbwe\xpack-openocd-0.12.0-7\bin\openocd.exe"
-$root = "d:\小论文\manuscript_JBHI_IEEEtran\revision\audit\embedded_mcu_20260921"
+if (Test-Path "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\14.2 rel1\bin") { $env:Path = "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\14.2 rel1\bin;" + $env:Path }
+$ocd = if ($env:OPENOCD_EXE) { $env:OPENOCD_EXE } else { "openocd" }
+$root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $fw = Join-Path $root "fw"
 $mat = Join-Path $root "results\matrix"
 

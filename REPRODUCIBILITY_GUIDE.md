@@ -70,26 +70,26 @@ addpath('matlab');
 % 1. Main Table I: Dataset & HR distribution statistics
 run('matlab/exp_table1_stats.m');
 
-% 2. Main Table IV & Supp Table S3: Headline cross-dataset generalization
+% 2. Main Table III & Supp Table S6: Headline cross-dataset generalization
 run('matlab/exp_a2_core.m');
 
 % 3. Main Fig. 6 & Section III-C: Four-arm factorial ablation (Baseline, +SSC, +LBP, Full)
 run('matlab/exp_a2_fig_boxplot.m');
 
-% 4. Main Fig. 7 & Section III-D: Representative trajectories (IEEE SPC Rec. 22 & PPG-DaLiA S5)
+% 4. Main Fig. 5 & Section III-C: Representative trajectory (PPG-DaLiA S5)
 run('matlab/exp_a2_fig_traj_arms.m');
 
-% 5. Main Fig. 8 & Supp Tables S4, S5, S7: Sensitivity & component ablations
+% 5. Main Fig. 7 & Supp Tables S2, S7, S14: Sensitivity & component ablations
 run('matlab/exp_a2_fig_sens.m');
 run('matlab/exp_a2_tables.m');
 
-% 6. Supp Table S2: Leave-One-Subject-Out (LOSO) nested cross-validation
+% 6. Supp Table S9: Leave-One-Subject-Out (LOSO) nested cross-validation
 run('matlab/exp_a2_nestedcv.m');
 
-% 7. Supp Section S2.1: 2x2 transition prior vs. spectral support factorial on IEEE SPC
+% 7. Supp Section S1: Transition-prior vs. spectral support checks on IEEE SPC
 run('matlab/exp_ieee_prior_split.m');
 
-% 8. Supp Tables S6 & S8: 3-axis ACC reference & activity-stratified MAE
+% 8. Supp Tables S1 & S12: 3-axis ACC reference & activity-stratified MAE
 run('matlab/exp_a2_extra.m');
 ```
 

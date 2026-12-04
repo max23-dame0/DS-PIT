@@ -10,7 +10,7 @@ WESAD      Baseline  MAE= 6.4715  n=15
 WESAD      +SSC      MAE= 5.7836  n=15
 WESAD      +LBP      MAE= 6.5428  n=15
 WESAD      Full      MAE= 5.7569  n=15
-[saved] D:\小论文\manuscript_JBHI_IEEEtran\revision\audit\method_dev\..\..\..\fig_boxplot_A2.pdf
+[saved] fig_boxplot_A2.pdf
 IEEE SPC: Baseline | +SSC | +LBP | Full -> [7.018 6.796 7.032 6.766]
 PPG-DaLiA: Baseline | +SSC | +LBP | Full -> [8.163 5.958 8.221 5.83]
 WESAD: Baseline | +SSC | +LBP | Full -> [6.471 5.784 6.543 5.757]

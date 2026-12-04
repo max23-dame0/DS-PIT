@@ -43,7 +43,7 @@ for idnb = 1 : allD
     fprintf('Processing %s... ', IDData{idnb});
 
     % [Adaptation] Load WESAD Data
-    fpath = ['D:/小论文/实验代码/PPG-master/PPG-WESAD\' IDData{idnb} '.mat'];
+    fpath = ['<DSPIT_DATA_ROOT>/PPG-WESAD\' IDData{idnb} '.mat'];
     if ~exist(fpath, 'file'), error('File not found: %s', fpath); end
     data = load(fpath);
     

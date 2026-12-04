@@ -43,7 +43,7 @@ fprintf('    All-23   MAE : %.2f +- %.2f BPM (exact: %.4f +- %.4f, Paper: 1.50 +
 cfg = a2_cfg();
 cache_ok = exist(fullfile(matlab_dir, 'cache2'), 'dir') || ...
            (~isempty(getenv('DSPIT_CACHE_DIR')) && exist(getenv('DSPIT_CACHE_DIR'), 'dir')) || ...
-           exist('D:\小论文\manuscript_JBHI_IEEEtran\revision\audit\method_dev\cache2', 'dir');
+           exist(fullfile(fileparts(mfilename('fullpath')), 'matlab', 'cache2'), 'dir');
 
 if cache_ok
     fprintf('[2] Live Execution of Unified Training-Free DS-PIT (ds5.m + a2_cfg.m):\n');

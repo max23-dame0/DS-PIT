@@ -76,8 +76,8 @@ o = d(o, 'lbp_temp_hi', 1.3);   % C：高可靠性温度   % G1：hard 门控替
 cache = fullfile(fileparts(mfilename('fullpath')), o.cachedir);
 if ~exist(cache, 'dir') && ~isempty(getenv('DSPIT_CACHE_DIR')) && exist(getenv('DSPIT_CACHE_DIR'), 'dir')
     cache = getenv('DSPIT_CACHE_DIR');
-elseif ~exist(cache, 'dir') && strcmp(o.cachedir, 'cache2') && exist('D:\小论文\manuscript_JBHI_IEEEtran\revision\audit\method_dev\cache2', 'dir')
-    cache = 'D:\小论文\manuscript_JBHI_IEEEtran\revision\audit\method_dev\cache2';
+elseif ~exist(cache, 'dir') && strcmp(o.cachedir, 'cache2') && exist(fullfile(fileparts(mfilename('fullpath')), 'cache2'), 'dir')
+    cache = fullfile(fileparts(mfilename('fullpath')), 'cache2');
 end
 sb = o.f_lo:o.step:o.f_hi; K = numel(sb); shz = sb / 60;
 % 转移核：默认用解析高斯核；若传入 o.T_mat（K×K、行归一、严格正）则改为注入外部核。
