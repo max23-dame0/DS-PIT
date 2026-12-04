@@ -1,5 +1,5 @@
 function prep_winlen(dataset, win_sec)
-% R3-C19：生成不同分析窗长的缓存（受控对照）
+% 生成不同分析窗长的缓存（受控对照）
 % 设计：**保持每个窗的终点与目标索引不变，只改变分析窗长度**。
 %   8 s 原始窗 k 覆盖样本 [(k-1)*hs+1, (k-1)*hs+ws]，终点 e = (k-1)*hs+ws。
 %   窗长 L 的变体覆盖 [e-L+1, e]，窗数、步长与参考序列完全一致，
@@ -93,7 +93,6 @@ end
 function r = get_data_root(sub)
 base = getenv('DSPIT_DATA_ROOT');
 if isempty(base)
-    if exist(fullfile('X:\', sub), 'dir'), r = fullfile('X:\', sub); return; end
     base = fullfile(fileparts(mfilename('fullpath')), '..', 'raw_data');
 end
 r = fullfile(base, sub);

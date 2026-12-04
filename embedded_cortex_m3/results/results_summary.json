@@ -1,7 +1,7 @@
 {
   "experiment": "EMB-01",
   "date": "2026-09-22",
-  "scope": "Decision layer on-device (SSC Gaussian transition + fixed-lag Viterbi + median-3 output filter); spectral front-end computed offline (see D031).",
+  "scope": "Decision layer on-device (SSC Gaussian transition + fixed-lag Viterbi + median-3 output filter); spectral front-end computed offline (raw Viterbi decoding kernel scope).",
   "scope_correction": {
     "date": "2026-09-23",
     "reason": "The original scope string above overstates the ported firmware. Appended as a correction; the original string is kept unchanged.",

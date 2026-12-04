@@ -31,7 +31,7 @@ The Python post-processing engine implements:
 - Subject-level nonparametric percentile bootstrap 95% confidence intervals ($B=10{,}000$ resamples, deterministic `--seed`).
 - Exact two-sided paired sign-flip permutation test ($2^N$ exhaustive enumeration for $N=15$ subjects; exact resolution $2^{-14} = 6.10 \times 10^{-5}$) with Holm–Bonferroni step-down multiplicity adjustment.
 
-Example invocation on the Phase Vocoder $2 \times 2$ factorial outputs:
+Example invocation for the four-arm factorial ablation contrasts (Main Fig. 6 & Supp Table S13):
 ```bash
 python scripts/four_arm_stats.py
 ```
@@ -50,14 +50,14 @@ o.step        = 1;        % Grid spacing (1 BPM)
 o.D           = 3;        % Fixed-lag Viterbi lookahead (3 windows = 4 s wait)
 o.state_lo_hz = 0.75;     % Macro-scale LBP lower frequency bound (45 BPM)
 o.state_hi_hz = 3.0;      % Macro-scale LBP upper frequency bound (180 BPM)
-o.edge_taper  = 30;       % Raised-cosine lower-edge taper width (30 BPM)
-o.smooth_mode = 'median'; % Post-decoding causal filter type
-o.smooth_m    = 3;        % Causal 3-point median filter
+o.edge_taper  = 30;       % Symmetric linear edge taper width (30 BPM)
+o.smooth_mode = 'median'; % Post-decoding smoother type
+o.smooth_m    = 3;        % Centered 3-point median filter
 o.sigma       = 2;        % Micro-scale SSC transition standard deviation (2 BPM)
-o.obs_mode    = 'ratio';  % Energy-normalized harmonic-sum spectral ratio
-o.wf_variant  = 'orig';   % Dual-stage Wiener filter (L_WF = 15)
+o.obs_mode    = 'ratio';  % Two-branch amplitude-ratio spectral score
+o.wf_variant  = 'orig';   % Two-branch history-PPG / ACC enhancer (L_WF = 15)
 o.lbp_temp_w  = 1;        % Dynamic observation temperature enabled
-o.lbp_temp_win= 30;       % Causal EMA window for peak prominence R_t (30 frames)
+o.lbp_temp_win= 30;       % Causal anchor buffer window (30 frames)
 o.lbp_temp_lo = 0.7;      % Minimum temperature tau_min
 o.lbp_temp_hi = 1.3;      % Maximum temperature tau_max
 ```
@@ -67,7 +67,7 @@ In MATLAB:
 ```matlab
 addpath('matlab');
 
-% 1. Main Table I: Dataset & HR distribution statistics
+% 1. Main Table I & Supp Table S5: Dataset & HR distribution statistics
 run('matlab/exp_table1_stats.m');
 
 % 2. Main Table III & Supp Table S6: Headline cross-dataset generalization
@@ -79,7 +79,7 @@ run('matlab/exp_a2_fig_boxplot.m');
 % 4. Main Fig. 5 & Section III-C: Representative trajectory (PPG-DaLiA S5)
 run('matlab/exp_a2_fig_traj_arms.m');
 
-% 5. Main Fig. 7 & Supp Tables S2, S7, S14: Sensitivity & component ablations
+% 5. Main Fig. 7 & Supp Tables S2, S7, S8: Sensitivity & component ablations
 run('matlab/exp_a2_fig_sens.m');
 run('matlab/exp_a2_tables.m');
 
@@ -94,7 +94,7 @@ run('matlab/exp_a2_extra.m');
 ```
 
 ### C. IEEE SPC 2015 Standard Competition Protocol (`ieee_spc_standard/`)
-To reproduce the standard IEEE SPC 2015 partition results reported in Main Table III (`0.78 ± 0.44 BPM` on 12-Train, `2.10 ± 1.96 BPM` on 10-Test, `2.16 ± 1.87 BPM` on 11-Test, `1.50 ± 1.54 BPM` on All-23):
+To reproduce the standard IEEE SPC 2015 partition results reported in Main Table III (`0.78 ± 0.44 BPM` on 12-Train, `2.10 ± 1.96 BPM` on 10-Test, `2.16 ± 1.87 BPM` on 11-Test, `1.50 ± 1.46 BPM` on All-23):
 ```matlab
 cd ieee_spc_standard
 WFPV_OVD_PISC
@@ -104,7 +104,7 @@ WFPV_OVD_PISC
 
 ## 4. Tier 3: Embedded ARM Cortex-M3 Firmware & Hardware Profiling (`embedded_cortex_m3/`)
 
-The `embedded_cortex_m3/` directory contains the bare-metal C99 implementation of the DS-PIT Stage-2 MAP tracker profiled on a physical **STM32F103C8T6** (72-MHz ARM Cortex-M3, 64-KB Flash, 20-KB SRAM, no hardware FPU) via ST-LINK/V2 SWD and the hardware DWT cycle counter (`DWT->CYCCNT`).
+The `embedded_cortex_m3/` directory contains the bare-metal C99 implementation of the DS-PIT Stage-2 MAP tracker profiled on a physical **STM32F103** (72-MHz ARM Cortex-M3, 256-KiB Flash, 64-KiB SRAM, no hardware FPU) via ST-LINK/V2 SWD and the hardware DWT cycle counter (`DWT->CYCCNT`).
 
 ### A. Inspect Saved Hardware Captures (No Hardware Required)
 ```bash
@@ -118,7 +118,7 @@ Requires `arm-none-eabi-gcc` in `PATH`:
 ```bash
 cd embedded_cortex_m3/fw
 make clean && make
-arm-none-eabi-size build/dspit_m3.elf
+arm-none-eabi-size fw.elf
 ```
 See [`embedded_cortex_m3/REPRODUCTION.md`](embedded_cortex_m3/REPRODUCTION.md) for OpenOCD flashing and SWD SRAM dump commands.
 

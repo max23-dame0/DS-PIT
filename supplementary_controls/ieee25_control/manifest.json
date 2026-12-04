@@ -284,13 +284,13 @@
   "patch_semantics": {
     "function_name": "rename; original file untouched",
     "out_dir": "cache2 -> cache25; method_dev/cache2 read-only",
-    "data_path": "srcdir 'X:\\all_data' -> getenv('CB25_DATA'); mapping only, keeps the .m ASCII",
+    "data_path": "srcdir via getenv('CB25_DATA'); mapping only, keeps the .m ASCII",
     "frontend_win_hop": "ws=8*fsd=200, hs=2*fsd=50 (was 1000/250)",
     "frontend_fb_scale": "fb=(0:512)*fsd/1024; N/sel/filter/channels/z-score order kept",
     "frontend_decimate": "p and ac decimated by integer 5 just before g0; ACC/window/RMS kept"
   },
   "generated_sha256": {
-    "prep_ieee25.m": "8c95ebe6521cae2b4fcab6c51017f309c8693a7bc3c3477cba670d7f37f980cd",
+    "prep_ieee25.m": "9b005c532667b85ab3d5fce4651feaebf11221f9a7b729932e67205e24808d20",
     "ds5.m": "5ef97d2345869ccde111ebf7f8d0db867ecb2afd3319a36212e77ecd9d1144ef",
     "run_ieee25_isolated.m": "f88c726c2341009ec7144f2e1be2a39aae2d75b06b08800493fce818cdaed45a"
   },

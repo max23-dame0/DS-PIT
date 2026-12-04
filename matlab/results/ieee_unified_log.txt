@@ -7,7 +7,7 @@ TRAIN12  n=12  MAE=6.6464 SD=11.7144  Med=5.6133 P95=18.61  >10%=8.4%  bias(est-
 TEST11   n=11  MAE=6.9590 SD=6.1571  Med=3.1976 P95=24.22  >10%=16.3%  bias(est-ref)=-1.815 LoA=[-31.89,+28.26] pooledr=0.8691 cov=0.9764
          per-record MAE: [3.97 16.96 4.95 7.62 20.88 4.76 2.23 4.78 4.55 3.75 2.1]
 
-对照 v1（作者存档 X:\Results\Result_*_WFPV_OVD_PISC.mat）：
+对照 v1（作者存档 ieee_spc_standard/Results/Result_*_WFPV_OVD_PISC.mat）：
   v1 未平滑宏平均 = 1.94162 ± 1.60141   （REPRO-01 记录值 1.94162 / 1.60141）
   v1 平滑(moving(4))后 = 1.50036 ± 1.54004（REPRO-01 §4.1；稿件 1.50 ± 1.54）
   注：v1 与 v2 覆盖同一批 23 条记录，差异来自配置（LOSO 真值转移核 → 解析高斯核，证据带放宽）。
@@ -22,7 +22,7 @@ TRAIN12  n=12  MAE=6.6464 SD=11.7144  Med=5.6133 P95=18.61  >10%=8.4%  bias(est-
 TEST11   n=11  MAE=6.9590 SD=6.1571  Med=3.1976 P95=24.22  >10%=16.3%  bias(est-ref)=-1.815 LoA=[-31.89,+28.26] pooledr=0.8691 cov=0.9764
          per-record MAE: [3.97 16.96 4.95 7.62 20.88 4.76 2.23 4.78 4.55 3.75 2.1]
 
-对照 v1（作者存档 X:\Results\Result_*_WFPV_OVD_PISC.mat）：
+对照 v1（作者存档 ieee_spc_standard/Results/Result_*_WFPV_OVD_PISC.mat）：
   v1 未平滑宏平均 = 1.94162 ± 1.60141   （REPRO-01 记录值 1.94162 / 1.60141）
   v1 平滑(moving(4))后 = 1.50036 ± 1.54004（REPRO-01 §4.1；稿件 1.50 ± 1.54）
   注：v1 与 v2 覆盖同一批 23 条记录，差异来自配置（LOSO 真值转移核 → 解析高斯核，证据带放宽）。

@@ -47,9 +47,9 @@ For a one-command PowerShell run (the wrapper defaults to `python`; set `-Python
 Use `python -m unittest discover -s revision/tests -v` for the engineering self-test. Synthetic fixtures under `revision/tests/temp` are explicitly `ENGINEERING TEST ONLY` and must not be copied into paper results. This tool does not accept a method manifest; a method with zero prediction rows cannot be inferred from these CSVs, so provide explicit failed rows for every expected method.
 
 
-### 四臂保存结果补统计（2026-09-30）
-`four_arm_stats.py`只接收MATLAB从`a2_fig_boxplot.mat`导出的`arm_names/datasets/per_unit/means` JSON，不运行算法。DaLiA/WESAD每库15人、四臂全部6对，共12对作为一个Holm家族；精确枚举2^15符号翻转。配对bootstrap10000次、seed默认20260930、线性插值的点位95%CI不作同时覆盖校正。事后探索性分析，不覆盖开发选择；IEEE独立性未明，排除推断。输出目录必须为空。
-```powershell
-py -3 revision/scripts/four_arm_stats.py --input revision/audit/four_arm_stats_20260930/saved_vectors.json --output-dir revision/audit/four_arm_stats_20260930/analysis --seed 20260930
+### Four-Arm Ablation Statistical Helper (`four_arm_stats.py`)
+`four_arm_stats.py` consumes the exported `arm_names/datasets/per_unit/means` JSON from `a2_fig_boxplot.mat` (without re-running the tracker) and computes all 12 pairwise contrasts across PPG-DaLiA and WESAD ($N=15$ subjects each) using exact $2^{15}$ sign-flip permutations, Holm--Bonferroni multiplicity adjustment across the 12-pair family, and 10,000 paired bootstrap resamples (`--seed 20260930`). The output directory must be empty.
+```bash
+python scripts/four_arm_stats.py --input <saved_vectors.json> --output-dir <empty_output_dir> --seed 20260930
 ```
-数学自测并入`py -3 -m unittest discover -s revision/tests -v`；输出须经科学复核后才可进入论文。
+Unit tests are included in `python -m unittest discover -s tests -v`.

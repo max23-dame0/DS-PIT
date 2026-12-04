@@ -1,7 +1,7 @@
 function exp_extra_metrics()
-% R3-C14 补充指标：pooled RMSE 与 >5 BPM 窗口比例（三库，当前统一配置）
+% 补充稳健性指标：pooled RMSE 与 >5 BPM 窗口比例（三库，当前统一配置）
 %
-% 背景（RECORD/审计）：R3-C14 要求 MAE 之外的稳健性指标。论文已报 MedAE /
+% 背景：MAE 之外的稳健性指标。论文已报 MedAE /
 % P95 / >10% / bias / LoA / pooled r / coverage；本脚本补最后两项：
 %   pooled RMSE   = sqrt(mean(E.^2))     （E = ref - est，pooled 全窗口）
 %   >5 BPM 比例   = mean(|E| > 5)
@@ -23,7 +23,7 @@ o = struct('f_lo', 40, 'f_hi', 200, 'D', 3, ...
     'q_feat', 'off', 'sigma', 2, ...
     'obs_mode', 'ratio', 'wf_variant', 'orig');
 
-fprintf('=== R3-C14 extra metrics (fixed sigma=2, D=3) ===\n');
+fprintf('=== Extra robustness metrics (fixed sigma=2, D=3) ===\n');
 sets = {'dalia', 1:15; 'wesad', 1:15; 'ieee', 1:23};
 res = struct();
 for i = 1:size(sets, 1)

@@ -95,7 +95,6 @@ end
 function r = get_data_root(sub)
 base = getenv('DSPIT_DATA_ROOT');
 if isempty(base)
-    if exist(fullfile('X:\', sub), 'dir'), r = fullfile('X:\', sub); return; end
     base = fullfile(fileparts(mfilename('fullpath')), '..', 'raw_data');
 end
 r = fullfile(base, sub);

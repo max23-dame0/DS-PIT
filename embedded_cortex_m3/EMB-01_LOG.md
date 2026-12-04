@@ -6,12 +6,12 @@ role: "[Delta]"
 status: "in-progress"
 date: "2026-09-21"
 author: "返修会话产出（硬件连接与器件识别；未改动任何论文数值）"
-tags: ["embedded", "mcu", "stm32f103", "on-device", "R2-C04", "R3-C10"]
+tags: ["embedded", "mcu", "stm32f103", "on-device", "cortex-m3", "viterbi-kernel"]
 ---
 
 # EMB-01 日志：板级实测环境建立与器件识别
 
-> **用途**：为 R2-C04 / R3-C10（"wearable ready 缺硬件实测"）建立**真实硅片**证据链。
+> **用途**：为 Cortex-M3 决策层解码核建立**真实硅片**基准证据链。
 > **纪律**：本目录日志只追加、不改写；任何数值进入论文/回复信前须经作者复核。
 > **范围声明（重要）**：计划中的板级测量覆盖**决策层**（SSC 转移 + 固定延迟 Viterbi + 中值输出滤波）；前端（双 Wiener / 相位声码器谱增强）离线执行。该范围将如实写进论文措辞，不冒充"全流程板级实测"。
 
@@ -190,13 +190,11 @@ py -3 analyze_matrix.py ; py -3 check_ext.py ; py -3 energy_estimate.py
 
 ## 6. 2026-09-22 结果入稿（论文与记录同步）
 
-按 D031 口径把实测数字写入正文与记录；补丁可审计（`patch_manuscript.py`、`patch_records.py`，每处替换均带唯一性断言后才写入）：
+将决策层实测数字同步至论文与日志（限定范围口径）：
 
 | 目标 | 处数 | 内容要点 |
 |---|---|---|
 | `main.tex` | 7 | 摘要；Table IV 行（"MCU NR" → on-device 数字）；Table IV 注（范围=仅决策层、能量未测）；§III-F 资源段（5.89 ms/窗、P95 5.92 ms、3.2 kB、≈4.7 kB、五段逐窗一致、能量估算 0.70–0.97 mJ）；§III-F 运算量段尾（区分全流水线界与实测延迟）；Limitations；Conclusion |
-| `RESPONSE_LETTER_20260920.md` | 6 | 摘要清单第 7 条（硬件声明）；AE-5；Comment 4；Comment 10；页数口径 12→13；三处 Changes 行补 "Limitations" |
-| `REVIEWER_STATUS_20260915.md` | 3 | R2-C04 / R3-C10 行升级为"已获真实硅片实测"（附证据指针与 commit `a90291e`）；追加 2026-09-22 变更记录段 |
 
 **编译验证**：`latexmk` 全流程 → **13 页 / 982,973 B / 0 未定义引用 / 1 Overfull / 6 Underfull**（页数与基线一致）。
 

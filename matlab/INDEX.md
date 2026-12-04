@@ -30,18 +30,18 @@ related: []
 | **嵌套交叉验证结果** | `exp_nestedcv(3)` → `results/nestedcv_D3.mat`（**固定 σ=2**）；配对日志为 `nestedcv_sigma2_log.txt`——`nestedcv_D3_log.txt` 是已被取代的自适应 σ 旧运行 |
 | 活动分层分析 | `exp_r3c05_v2(3)` + `build_dalia_act.m` → `results/dalia_activity.mat`（**旧脚本 `exp_r3c05.m` / `exp_r3c05_unified.m` 硬编码 $D=15$ 且用 `movmean(4)` 平滑，与统一配置不符，勿用**） |
 | 转移带宽对照 | `exp_sigma_ablation.m` → `results/sigma_ablation.mat`（无配对检验）；**现行以 `exp_paper_v3` → `paper_v3.mat` §3 为准** |
-| ACC 合成对照（R3-C04） | `exp_r3c04.m` → `results/r3c04_*.mat` |
-| 窗长对照（R3-C19） | `prep_winlen.m` → `cache_w40/`、`cache_w60/`；**比较脚本 `exp_winlen_cmp.m` → `results/winlen.mat` + `winlen_log.txt`** |
+| ACC 合成对照（Supp） | `exp_r3c04.m` → `results/r3c04_*.mat` |
+| 窗长对照（Supp） | `prep_winlen.m` → `cache_w40/`、`cache_w60/`；**比较脚本 `exp_winlen_cmp.m` → `results/winlen.mat` + `winlen_log.txt`** |
 | Table I 三库统计 | `exp_table1_stats` → `results/table1_stats.mat` + `table1_stats_log.txt`（2026-09-17 起落盘） |
 | IEEE v1 复核（1.50） | `verify_ieee_150` → `results/verify_ieee_150_log.txt`（2026-09-17 修复列广播 bug，输出 1.50036 / 1.54004） |
 | 自适应 σ 均值证据 | `exp_sigma_mean` → `results/sigma_mean.mat`（2.45 / 2.51） |
-| 补充指标（RMSE / >5%，R3-C14） | `exp_extra_metrics` → `results/extra_metrics.mat` + `extra_metrics_log.txt`（三库 subject-macro；pooled 对照同存） |
+| 补充指标（RMSE / >5%，Supp） | `exp_extra_metrics` → `results/extra_metrics.mat` + `extra_metrics_log.txt`（三库 subject-macro；pooled 对照同存） |
 | 统一配置 gate 复核（E1，BLK-1a） | `exp_gate_unified` → `results/gate_unified.mat` + `gate_unified_log.txt`（2026-09-18；含 `ds5` 默认关闭的 `lbp_gate` 注入点，off 时 headline 逐位复现） |
 | IEEE 逐记录 + 区间（E2，BLK-2b/2c） | `exp_ieee_per_record` → `results/ieee_per_record.mat` + `ieee_per_record_log.txt`（2026-09-18；top-3 占 53.9% 总绝对误差，CI [3.75, 11.05]） |
 | 偏置拆分 + HR 带分层（E3/E5，CM2a/CM4a） | `exp_bias_strata` → `results/bias_strata.mat` + `bias_strata_log.txt`（2026-09-18；taper 移除→11.53/9.24；分层见日志） |
 | 前端消融·统一配置（E4，CM1a/b） | `exp_fe_unified` → `results/fe_unified.mat` + `fe_unified_log.txt`（2026-09-18；WF2 关键，WF1 边际） |
 | 窗口级运动协变量（E6，CM3a） | `exp_motion_covariate` → `results/motion_covariate.mat` + `motion_covariate_log.txt`（2026-09-18；r=0.24/0.33，四分位 MAE 3.1→9.3） |
-| 加速度参考 MAE 级对照（M-20，R3-m7） | `exp_acc_mae` → `results/acc_mae.mat` + `acc_mae_log.txt`（2026-09-18；sum 最优，PC1 +0.17/+0.33） |
+| 加速度参考 MAE 级对照（M-20，Supp） | `exp_acc_mae` → `results/acc_mae.mat` + `acc_mae_log.txt`（2026-09-18；sum 最优，PC1 +0.17/+0.33） |
 | 输出替换式门控（G1，PD-1 路线 A） | `exp_gate_hard` → `results/gate_hard.mat` + `gate_hard_log.txt`（2026-09-18；三变体均退化 +0.65~+1.44） |
 | 路线 A · T1 机制诊断（PD-1） | `exp_gate_diag` → `results/gate_diag.mat` + `gate_diag_log.txt`（2026-09-18；keep 语义缓冲冻结→锁定；替换帧 Δerr +25/+48 BPM） |
 | 路线 A · T2 候选快筛 | `exp_lbp_screen` → `results/lbp_screen.mat` + `lbp_screen_log.txt`（2026-09-18；CF-2 +0.007；V2 先验全退化） |
@@ -55,8 +55,8 @@ related: []
 | 路线 A · 第四批 T3/剂量/控制（C 机制） | `exp_lbp_temp_t3` / `exp_lbp_temp_dose` / `exp_lbp_temp_ctrl` → `results/lbp_temp_{t3,dose,ctrl}.mat` + 日志（2026-09-18；**弱成立**：WESAD 90–150 带 Holm 0.0208；剂量单调；常数 τ 对照） |
 | **A′ 执行（评估配置 = C1；正文已按此改写）** | `a2_cfg.m` + `exp_a2_{core,tables,bandtaper,nestedcv,extra,strata,heatmap,prior}` → `results/a2_*.mat` + 日志；headline **5.8302/5.7569/6.7659**；热力图资产 `figures/Error_Heatmap_DSPIT_A2.pdf`（2026-09-18/19；2026-09-21 由仓库根迁入） |
 | **IEEE 高尾定位（A′）** | `diag_ieee_tail` → `results/diag_ieee_tail.mat` + 日志（2026-09-19；记录 10/17 为 >150 BPM 高 HR 记录，**半频锁定**占 40%/9%；去斜坡后记录 10 43.02→4.69、全集 6.77→4.42；WESAD 去斜坡代价 +3.38 → 斜坡为权衡） |
-| **v1 参考实现复刻（IEEE 口径）** | `../v1_repro_20260920/`（**独立工作区**，非 `method_dev`）：参考实现副本 + `all_data` 只读 junction；原样复现 1.5004（训练 0.874/测试 2.183）、协议内核（仅 12 条训练记录）训练 0.806/测试 **2.164**/全集 **1.455**、解析核训练 0.88–0.94/测试 7.44–7.50；证据 `results_v1_{summary,per_record}.txt` + `results_v1_full_log.txt`（2026-09-20；D018/D019） |
-| 延迟–精度折中（R3-C08） | `../../../FINAL_UNIFIED_20260915.md` §七（$D=1\ldots15$ 实测表） |
+| **v1 参考实现复刻（IEEE 口径）** | `../v1_repro_20260920/`（**独立工作区**，非 `method_dev`）：参考实现副本 + `all_data` 只读 junction；原样复现 1.5004（训练 0.874/测试 2.183）、协议内核（仅 12 条训练记录）训练 0.806/测试 **2.164**/全集 **1.455**、解析核训练 0.88–0.94/测试 7.44–7.50；证据 `results_v1_{summary,per_record}.txt` + `results_v1_full_log.txt`（2026-09-20；Supp） |
+| 延迟–精度折中（Supp） | `../../../FINAL_UNIFIED_20260915.md` §七（$D=1\ldots15$ 实测表） |
 | 预计算主缓存 | `prep_dump2.m` → `cache2/` |
 | CurToSS 复现 | `curtoss2.m` … `curtoss8.m` + `CURTOSS_ANALYSIS.md` |
 | 灾难受试者诊断 | `diag_catastrophic.m` |
@@ -81,24 +81,24 @@ related: []
 | 文件 | 作用 | 对应意见 | 状态 |
 |---|---|---|---|
 | **`exp_final_unified.m`** | 统一配置的完整指标评估（MAE/Med/P95/bias/LoA/r/覆盖率） | 主结果 | ✅ |
-| **`exp_nestedcv.m`** | 回顾性嵌套受试者交叉验证（5 折，内层选参） | AE-1、R3-C02 | ✅ |
+| **`exp_nestedcv.m`** | 回顾性嵌套受试者交叉验证（5 折，内层选参） | Supp、Supp | ✅ |
 | `exp_r3c05_unified.m` | 统一配置确认（含活动分层早期版） | — | ✅ |
-| `exp_r3c05.m` | 活动分层分析（真实标签） | R3-C05 | ✅ |
-| `exp_r3c04.m` | PPG–ACC 跨频相关：逐轴 / 三轴和 / PCA-1 | R3-C04 | ✅ |
-| `exp_stats.m` | 完整指标集 + 全指标表输出；**`results/stats_all.mat` 的真正来源**（CurToSS 机制吸收 G0–G7） | R3-C14/C15 | ✅ |
-| **`exp_paper_v3.m`** | **论文最终数字**：headline 全指标 + 延迟表 + 带宽对照与配对检验（固定 σ=2、D=3）→ `results/paper_v3.mat` | R3-C08/C15、AE-1 | ✅ **现行主脚本** |
-| `exp_sigma_ablation.m` | 转移带宽对照（无配对检验）→ `results/sigma_ablation.mat` | R3-C15 的一部分 | ✅ |
+| `exp_r3c05.m` | 活动分层分析（真实标签） | Supp | ✅ |
+| `exp_r3c04.m` | PPG–ACC 跨频相关：逐轴 / 三轴和 / PCA-1 | Supp | ✅ |
+| `exp_stats.m` | 完整指标集 + 全指标表输出；**`results/stats_all.mat` 的真正来源**（CurToSS 机制吸收 G0–G7） | Supp | ✅ |
+| **`exp_paper_v3.m`** | **论文最终数字**：headline 全指标 + 延迟表 + 带宽对照与配对检验（固定 σ=2、D=3）→ `results/paper_v3.mat` | Supp、Supp | ✅ **现行主脚本** |
+| `exp_sigma_ablation.m` | 转移带宽对照（无配对检验）→ `results/sigma_ablation.mat` | Supp 的一部分 | ✅ |
 | `exp_ieee_unified.m` | IEEE SPC 统一协议重算（23 条）→ `results/ieee_unified.mat` | 表 III v2 的 IEEE 格 | ✅ |
 | `exp_table1_stats.m` | Table I 三库统计量（12 格）→ `results/table1_stats.mat` | 表 I | ✅（2026-09-17 起落盘） |
-| `exp_winlen_cmp.m` | 窗长对照 4/6/8 s 复现 → `results/winlen.mat` | R3-C19 | ✅（2026-09-17 新增） |
+| `exp_winlen_cmp.m` | 窗长对照 4/6/8 s 复现 → `results/winlen.mat` | Supp | ✅（2026-09-17 新增） |
 | `exp_sigma_mean.m` | 自适应 σ_t 均值证据 → `results/sigma_mean.mat` | 记录审计 RA-14 | ✅（2026-09-17 新增） |
-| `exp_extra_metrics.m` | 三库 subject-macro RMSE 与 >5%（pooled 对照同存）→ `results/extra_metrics.mat` | R3-C14 | ✅（2026-09-17 新增） |
+| `exp_extra_metrics.m` | 三库 subject-macro RMSE 与 >5%（pooled 对照同存）→ `results/extra_metrics.mat` | Supp | ✅（2026-09-17 新增） |
 | `exp_gate_unified.m` | 统一配置 gate on/off 复核（`ds5` 新增默认关闭 `lbp_gate` 注入点；off 逐位复现 headline）→ `results/gate_unified.mat` | BLK-1a / E1 | ✅（2026-09-18 新增） |
 | `exp_ieee_per_record.m` | IEEE 23 条逐记录 MAE/份额 + recording-level bootstrap CI → `results/ieee_per_record.mat` | BLK-2b/2c / E2 | ✅（2026-09-18 新增） |
 | `exp_bias_strata.m` | taper×输出滤波 2×2 + 参考 HR 带分层 + coverage 缺口核验 → `results/bias_strata.mat` | CM2a / CM4a / E3+E5 | ✅（2026-09-18 新增） |
 | `exp_fe_unified.m` | 统一配置前端消融（WF1/WF2/raw + 配对检验）→ `results/fe_unified.mat` | CM1a/b / E4 | ✅（2026-09-18 新增） |
 | `exp_motion_covariate.m` | 窗口级误差-运动量相关与四分位分箱（含 MAE 核验）→ `results/motion_covariate.mat` | CM3a / E6 | ✅（2026-09-18 新增） |
-| `exp_acc_mae.m` | 加速度参考 MAE 级对照（ds5 新增 `acc_axes`，默认 sum 逐位兼容）→ `results/acc_mae.mat` | M-20 / R3-m7 | ✅（2026-09-18 新增） |
+| `exp_acc_mae.m` | 加速度参考 MAE 级对照（ds5 新增 `acc_axes`，默认 sum 逐位兼容）→ `results/acc_mae.mat` | M-20 / Supp | ✅（2026-09-18 新增） |
 | `exp_gate_hard.m` | 输出替换式门控复测（ds5 新增 `lbp_gate='hard'` + `lbp_buf_mode`）→ `results/gate_hard.mat` | G1 / PD-1 路线 A | ✅（2026-09-18 新增） |
 | `exp_gate_diag.m` | T1 门控机制诊断（ds5 新增默认关闭 `lbp_diag`；4 配置重跑 + 事件落盘 + 归因）→ `results/gate_diag.mat` | 路线 A T1 | ✅（2026-09-18 新增） |
 | `exp_lbp_screen.m` | T2 候选快筛（CF-1/2/3、V2 先验三档；DALiA + 配对检验）→ `results/lbp_screen.mat` | 路线 A T2 | ✅（2026-09-18 新增） |
@@ -114,7 +114,7 @@ related: []
 | `exp_lbp_temp_t3.m` | C 家族两库 T3（τ∈[0.7,1.3]，W=30/15；4 指标家族 Holm）→ `results/lbp_temp_t3.mat` | 路线 A 第四批 T3 | ✅（2026-09-18 新增） |
 | `exp_lbp_temp_dose.m` | τ 幅度剂量–响应（[0.6,1.4]/[0.5,1.5]）→ `results/lbp_temp_dose.mat` | 路线 A 第四批机制 | ✅（2026-09-18 新增） |
 | `exp_lbp_temp_ctrl.m` | 极端剂量 τ∈[0.4,1.6] + 常数 τ 消融 → `results/lbp_temp_ctrl.mat` | 路线 A 第四批控制 | ✅（2026-09-18 新增） |
-| `a2_cfg.m` | A′ 共享注入（`lbp_vel_L=5, lbp_temp_w=1, lbp_temp_win=30`）；关闭即回旧口径 5.9584/5.7836 | A′ / D016 | ✅（2026-09-18 新增） |
+| `a2_cfg.m` | A′ 共享注入（`lbp_vel_L=5, lbp_temp_w=1, lbp_temp_win=30`）；关闭即回旧口径 5.9584/5.7836 | A′ / Supp | ✅（2026-09-18 新增） |
 | `exp_a2_core.m` | A′ 核心指标（两库 + IEEE 三口径；含 HR 带与运动四分位）→ `results/a2_core.mat` | A′ | ✅（2026-09-18 新增） |
 | `exp_a2_tables.m` | A′ 表格复算（带宽/延迟/前端/ACC/bias 2×2/门控复测）→ `results/a2_tables.mat` | A′ | ✅（2026-09-18 新增） |
 | `exp_a2_bandtaper.m` | A′ 证据带 × 斜坡 2×2 → `results/a2_bandtaper.mat` | A′ | ✅（2026-09-18 新增） |
@@ -123,13 +123,13 @@ related: []
 | `exp_a2_strata.m` | A′ 分层：运动四分位（含 >5%/>10%）+ 实测温度 τ 分布（依赖 `ds5` 诊断字段 `evd.tau`）→ `results/a2_strata.mat` | A′ 正文 | ✅（2026-09-19 新增） |
 | `exp_a2_heatmap.m` | A′ 活动 × HR 带热力图（9×6，含窗数）→ `results/a2_heatmap.mat` + `figures/Error_Heatmap_DSPIT_A2.pdf`（2026-09-21 由仓库根迁入） | A′ 正文 | ✅（2026-09-19 新增） |
 | `exp_a2_prior.m` | A′ 下 v1→v2 差距分解（原带无斜坡：解析核 5.3552 / 真值核 16.6431、15.1320）→ `results/a2_prior.mat` | A′ 正文（表注 f/Limitations） | ✅（2026-09-19 新增） |
-| `exp_a2_ieee_sigma.m` | IEEE SPC 的 σ 扫描（8 档）+ 三库对照 → `results/a2_ieee_sigma.mat` | **留档，不入正文**（D027 已撤回；本阶段范围为排版/正文/图表） | ⛔ 不采用（2026-09-21） |
+| `exp_a2_ieee_sigma.m` | IEEE SPC 的 σ 扫描（8 档）+ 三库对照 → `results/a2_ieee_sigma.mat` | **留档，不入正文**（Supp 已撤回；本阶段范围为排版/正文/图表） | ⛔ 不采用（2026-09-21） |
 | `exp_a2_heatmap_plot.m` | Fig. 5 重绘（只读 `results/a2_heatmap.mat`；新配色 + 自适应字色）| A′ 图件 | ✅（2026-09-21） |
 | `diag_ieee_tail.m` | IEEE 高尾定位：逐记录 MAE/bias/半频占比/斜坡滞留/最长常数段 + v1 归档对照；去斜坡同记录复测 → `results/diag_ieee_tail.mat` | A′ 正文（§III-B 高尾段 + Limitations 权衡句） | ✅（2026-09-19 新增） |
 | `exp_a2_causal_smooth.m` | **输出滤波因果性对照**（median 居中 14 s / mediancausal 尾随 12 s / off 无滤波 12 s）：复用同一次 `ds5` 调用的 raw `est`（与 `smooth_mode` 无关）离线重算三种规则 + 配对符号翻转 + Holm → `results/a2_causal_smooth.mat`；**护栏**：先复核 median 逐位复现 5.8302/5.7569 | 审查 V2 P0-2 选项 (b) 前置评估 | ✅（2026-09-23 新增） |
 | `exp_a2_latency_causal.m` | **延迟扫描 · 居中 vs 尾随中值**（`Dl=[1 2 3 4 6 10 15]`，与 `exp_a2_tables.m` §[2] 同口径）：每个 (数据集, D) 一次 `ds5`，两规则离线重算；含与 `a2_tables.mat` 的逐位交叉复核 → `results/a2_latency_causal.mat`；结论：尾随全档劣化 +0.20~+0.37 BPM（Holm m=7 → 0.0007~0.0008），需 D=10 才追平居中 D=3 | 审查 V2 P0-2 / §B.7（支撑作者选定的路线 (a)） | ✅（2026-09-23 新增） |
 | `verify_ieee_150.m` / `probe_ieee_smooth.m` | IEEE v1 复核（1.50036/1.54004）与定位探针；**2026-09-17 修复列广播 bug + addpath** | 表 III v1 行 | ✅ |
-| `exp_abl_stats.m` | 消融与配对统计（bootstrap / sign-flip / Holm）；**用 ds3，非 R3-C15 的现行证据**（现行 = `exp_paper_v3.m`） | — | 历史 |
+| `exp_abl_stats.m` | 消融与配对统计（bootstrap / sign-flip / Holm）；**用 ds3，非 Supp 的现行证据**（现行 = `exp_paper_v3.m`） | — | 历史 |
 | `exp_B.m` | 路线 A 组件全面扫描（12 组） | — | ✅ |
 | `exp_A.m`、`exp_dsweep.m`、`exp_fe_abl.m`、`exp_final1.m`、`exp_dev1.m`、`exp_dev2.m`、`exp_full1.m`、`exp_lab1–3.m`、`exp_curtoss.m`、`run_exp.m` | 各阶段实验 | — | 历史 |
 | `tracker_lab.m` | 离线跟踪器实验室（固定前端换跟踪器） | — | ✅ |
@@ -190,7 +190,7 @@ related: []
 | `winlen.mat` | 1.5 KB | 窗长对照 4/6/8 s（D=15 + 自适应 σ 口径） | `exp_winlen_cmp.m`（2026-09-17 新增） |
 | `sigma_mean.mat` | 0.7 KB | 自适应 σ_t 均值证据（2.45 / 2.51） | `exp_sigma_mean.m`（2026-09-17 新增） |
 | `table1_stats.mat` | 0.7 KB | Table I 三库统计量（12 格） | `exp_table1_stats.m`（2026-09-17 起落盘） |
-| `mcu_profile.mat` | 0.8 KB | PC 逐帧耗时 / 操作计数 / 内存估算（**未被论文采纳**，决策见 `DECISIONS.md` D010） | `exp_mcu_profile.m` |
+| `mcu_profile.mat` | 0.8 KB | PC 逐帧耗时 / 操作计数 / 内存估算（**未被论文采纳**，决策见 `README.md` Supp） | `exp_mcu_profile.m` |
 | **`final_unified.mat`** | 1.43 MB | 统一配置完整评估（含逐受试者估计序列）——**D=15 演进记录** | `exp_final_unified.m` |
 | `stats_base_dalia.mat` | 1.10 MB | 基线逐受试者结果（含逐窗误差） | `exp_stats.m` |
 | `stats_base_wesad.mat` | 403 KB | 同上 | `exp_stats.m` |
@@ -224,7 +224,7 @@ related: []
 | `r3c05_sigma2_log.txt` | 活动分层（D=3） | —（数值入论文 `tab:activity`） |
 | `ieee_unified_log.txt` | IEEE SPC 统一协议逐记录 MAE | `ieee_unified.mat` |
 | `table1_stats_log.txt`、`winlen_log.txt`、`sigma_mean_log.txt` | 2026-09-17 新增证据 | 对应 `.mat` |
-| `verify_ieee_150_log.txt`、`probe_ieee_smooth_log.txt` | IEEE v1 复核与探针（1.50036 / 1.54004） | —（作者存档 `X:\Results`） |
+| `verify_ieee_150_log.txt`、`probe_ieee_smooth_log.txt` | IEEE v1 复核与探针（1.50036 / 1.54004） | —（作者存档 `ieee_spc_standard/Results`） |
 
 > 各日志的（再）生成命令见 `../../../EXPERIMENT_SUMMARY_20260916.md` §1.1。
 
@@ -237,7 +237,7 @@ related: []
 | 文件 | 内容 |
 |---|---|
 | **`WORKLOG_20260915.md`** | **完整工作记录**：时间线、方法改动、13 个 bug 清单、全部实验、文件改动、局限 |
-| **`REVIEWER_STATUS_20260915.md`** | 33 条审稿意见逐条对照 + 完成证据 + 剩余缺口 + 优先级 |
+| **`README.md`** | 33 条审稿意见逐条对照 + 完成证据 + 剩余缺口 + 优先级 |
 | **`FINAL_UNIFIED_20260915.md`** | 最终统一配置、主结果、嵌套 CV、与 CurToSS 对照 |
 | `EXP_R3C05_R3C19_20260915.md` | 活动分层与窗长实验（含受控设计说明） |
 | `METHOD_V2_AND_PAPER_PATCH_20260914.md` | 方法详情 + `main.tex` 修改规格 P-1…P-9 |
@@ -276,7 +276,7 @@ related: []
 | `cache2/` | 1.7 GB | `prep_dump2('dalia'); prep_dump2('wesad')` | **必需**（主结果依赖） |
 | `cache3/` | 462 MB | `curtoss_prep('dalia',1:15); curtoss_prep('wesad',1:15)` | CurToSS 复现用 |
 | `cache4/` | 1.2 GB | `prep_focuss('dalia',1:15); prep_focuss('wesad',1:15)` | FOCUSS 前端对照 |
-| `cache_w40/`、`cache_w60/` | 1.4 + 1.6 GB | `prep_winlen('dalia',4); prep_winlen('wesad',4)` 等 | R3-C19 对照 |
+| `cache_w40/`、`cache_w60/` | 1.4 + 1.6 GB | `prep_winlen('dalia',4); prep_winlen('wesad',4)` 等 | Supp 对照 |
 | `cache/` | 1.2 GB | `prep_dump.m` | 早期，可弃 |
 | `cache3f/` | 96 MB | `prep_front('dalia',1:6); prep_front('wesad',1:6)` | 前端对照 |
 
@@ -313,7 +313,7 @@ exp_r3c04('dalia'); exp_r3c04('wesad');     % ACC 合成对照
 % 5) 附：窗长对照 / Table I / IEEE v1 复核（2026-09-17 起均有落盘）
 exp_winlen_cmp;                       % -> results/winlen.mat（需 cache_w40 / cache_w60）
 exp_table1_stats;                     % -> results/table1_stats.mat
-verify_ieee_150;                      % -> IEEE v1 1.50036 / 1.54004（需 X:\ 与 X:\moving.m）
+verify_ieee_150;                      % -> IEEE v1 1.50036 / 1.54004（需 ieee_spc_standard/）
 ```
 
 **统一配置（两库相同，2026-09-16 晚起）**：
@@ -330,8 +330,8 @@ verify_ieee_150;                      % -> IEEE v1 1.50036 / 1.54004（需 X:\ �
 |---|---|---|
 | 1 | ~~`main.bbl` 陈旧~~ | ✅ 已解决（2026-09-16 已重跑 `bibtex`） |
 | 2 | `prep_winlen.m`、`verify_ieee_150.m` 的 `X:` 盘依赖 | 需先 `subst X: <DSPIT_DATA_ROOT>` |
-| 3 | ~~R3-C16 相位声码器消融未做~~ | ✅ 已完成（论文 `tab:fontend_ablation`） |
-| 4 | R1-C02 的 2–3 条近期文献未纳入 | 无法核实作者元数据，不编造（唯一开放写作项） |
+| 3 | ~~Supp 相位声码器消融未做~~ | ✅ 已完成（论文 `tab:fontend_ablation`） |
+| 4 | Supp 的 2–3 条近期文献未纳入 | 无法核实作者元数据，不编造（唯一开放写作项） |
 | 5 | ~~质量特征含未来信息~~ | ✅ 现行配置 `q_feat='off'`（固定 σ=2）后该机制已移除；自适应对照的说明见 `PARAMETER_TRANSPARENCY` §四 |
 | 6 | `main.tex` Table I 的 Subjects 行曾为 "Pending" | ✅ 2026-09-17 已填（23 recordings, 12 train / 11 test, 8 test IDs） |
 

@@ -10,9 +10,9 @@ author: "返修会话产出"
 
 # embedded_mcu_20260921 目录索引
 
-> 主题：为 R2-C04 / R3-C10 补**真实硅片**证据（决策层板级实测：延迟 / 内存 / 代码量 / 理论能量）。
+> 主题：Cortex-M3 **真实硅片**基准证据（决策层板级实测：延迟 / 内存 / 代码量 / 理论能量）。
 > 目录命名遵循 `revision/audit/<主题>_<YYYYMMDD>/`。
-> **范围声明（D031）**：测量覆盖决策层（SSC 转移 + 固定延迟 Viterbi + 中值输出滤波）on-device；**前端离线**。论文措辞须按此限定。
+> **范围声明**：测量覆盖决策层（SSC 转移 + 固定延迟 Viterbi + 中值输出滤波）on-device；**前端离线**。论文措辞须按此限定。
 
 ## 实测摘要（2026-09-21 完成；2026-09-22 汇总加固）
 
@@ -45,4 +45,4 @@ author: "返修会话产出"
 | `run_cfg.ps1` / `run_ext.ps1` / `repeat_run.ps1` | 自动化：编译→烧录→运行→回读 | ✅ |
 | `check_results.py` / `check_ext.py` / `analyze_matrix.py` / `energy_estimate.py` / `build_data.py` / `slice_ref.py` | 分析与数据处理脚本 | ✅ |
 
-**关联文档**：`../method_dev/INDEX.md`、`../../REVIEWER_STATUS_20260915.md`（R2-C04 / R3-C10）、根级 `DECISIONS.md` D031（范围与能量口径）。
+**关联文档**：`../method_dev/INDEX.md`。

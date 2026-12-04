@@ -5,7 +5,9 @@ function build_dalia_act()
 %   5 Driving 6 Lunch 7 Walking 8 Working 9 Transition/其它
 % 窗定义：BPM0 为 0.5 Hz，第 k 个窗对应第 k 个 2 s 步，即秒区间 [(k-1)*2, k*2)
 root = fileparts(mfilename('fullpath'));
-src = fullfile(getenv('DSPIT_DATA_ROOT'), 'PPG-DaLiA');
+droot = getenv('DSPIT_DATA_ROOT');
+if isempty(droot), droot = fullfile(fileparts(mfilename('fullpath')), '..', 'raw_data'); end
+src = fullfile(droot, 'PPG-DaLiA');
 map = struct('BASELINE', 1, 'STAIRS', 2, 'SOCCER', 3, 'CYCLING', 4, 'DRIVING', 5, ...
     'LUNCH', 6, 'WALKING', 7, 'WORKING', 8, 'NO_ACTIVITY', 9);
 A = cell(1, 15);
@@ -36,7 +38,7 @@ for s = 1:15
         lab(max(1, t1):min(totalS, t2)) = v;
     end
     % BPM0 长度决定窗数
-    G = load(sprintf('X:\\PPG-dalia\\BPM_data\\S%d_BPMtrace.mat', s));
+    G = load(fullfile(droot, 'PPG-dalia', 'BPM_data', sprintf('S%d_BPMtrace.mat', s)));
     nWin = numel(G.BPM0);
     a = nan(1, nWin);
     for k = 1:nWin

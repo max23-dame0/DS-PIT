@@ -1,9 +1,9 @@
-PROBE new_dir = D:\¬üü•¶\manuscript_JBHI_IEEEtran\revision\audit\ieee25_isolated_20261004
-PROBE method_dev_read_only = D:\¬üü•¶\manuscript_JBHI_IEEEtran\revision\audit\method_dev
-PROBE data = D:\¬üü•¶\üüüü‘ãüü\PPG-master\all_data
-PROBE which ds5 = D:\¬üü•¶\manuscript_JBHI_IEEEtran\revision\audit\ieee25_isolated_20261004\ds5.m
-PROBE which prep_ieee25 = D:\¬üü•¶\manuscript_JBHI_IEEEtran\revision\audit\ieee25_isolated_20261004\prep_ieee25.m
-PROBE cache = D:\¬üü•¶\manuscript_JBHI_IEEEtran\revision\audit\ieee25_isolated_20261004\cache25 | helper_path_appended = 0
+PROBE new_dir = <REPO_ROOT>/supplementary_controls/ieee25_control
+PROBE method_dev_read_only = <REPO_ROOT>/matlab
+PROBE data = <DSPIT_DATA_ROOT>/ieee_spc
+PROBE which ds5 = <REPO_ROOT>/supplementary_controls/ieee25_control\ds5.m
+PROBE which prep_ieee25 = <REPO_ROOT>/supplementary_controls/ieee25_control\prep_ieee25.m
+PROBE cache = <REPO_ROOT>/supplementary_controls/ieee25_control\cache25 | helper_path_appended = 0
 BASELINE label = 125-Hz saved cache2 via a2_core.mat (read-only), mean = 6.765860267452
 BASELINE ref check |mean-6.765860267452| = 2.345e-13 (informational only)
 band bins: 513 (0-12.5 Hz)
@@ -56,4 +56,4 @@ GUARD S22 TEST_S07_T02       nWin= 121 gt=[112.9 146.8] exact
 GUARD S23 TEST_S08_T01       nWin= 100 gt=[80.0 92.7] exact
 GUARD 23/23 exact: nWin, gt, sid, X200, Xa200x3, hop50, fb=fsd/1024, fs tags, record order
 RESULT ALL23 MAE 25Hz = 6.757875 | 125Hz = 6.765860 | delta(25-125) = -0.007985
-SAVED results.json + ieee25_results.mat in D:\¬üü•¶\manuscript_JBHI_IEEEtran\revision\audit\ieee25_isolated_20261004
+SAVED results.json + ieee25_results.mat in <REPO_ROOT>/supplementary_controls/ieee25_control

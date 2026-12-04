@@ -1,7 +1,7 @@
 function prep_ieee25()
 % 构建 IEEE SPC 2015 的宽带缓存（与 prep_dump2 输出同构，供 ds5 直接读取）
 %
-% 数据：X:\all_data\（X: 是 D: 的映射）——PPG_data / BPM_data
+% 数据：<CB25_DATA>/ieee_spc——PPG_data / BPM_data
 %   23 条记录 = 12 条 training（DATA_01..DATA_12）+ 11 条 test
 %   （TEST_S01..S08 共 10 条 + 1 条 DATA_S04_T01，见 WFPV_OVD_PISC.m 的 IDData）
 %
@@ -17,7 +17,7 @@ function prep_ieee25()
 
 root = fileparts(mfilename('fullpath'));
 outdir = fullfile(root, 'cache25');
-srcdir = getenv('CB25_DATA'); % was X:\all_data
+srcdir = getenv('CB25_DATA'); % path via CB25_DATA env var
 
 ID = {'DATA_01_TYPE01','DATA_02_TYPE02','DATA_03_TYPE02','DATA_04_TYPE02', ...
       'DATA_05_TYPE02','DATA_06_TYPE02','DATA_07_TYPE02','DATA_08_TYPE02', ...

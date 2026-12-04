@@ -1,7 +1,7 @@
 function prep_ieee()
 % 构建 IEEE SPC 2015 的宽带缓存（与 prep_dump2 输出同构，供 ds5 直接读取）
 %
-% 数据：X:\all_data\（X: 是 D: 的映射）——PPG_data / BPM_data
+% 数据：<DSPIT_DATA_ROOT>/ieee_spc（或 ./raw_data/all_data）——PPG_data / BPM_data
 %   23 条记录 = 12 条 training（DATA_01..DATA_12）+ 11 条 test
 %   （TEST_S01..S08 共 10 条 + 1 条 DATA_S04_T01，见 WFPV_OVD_PISC.m 的 IDData）
 %
@@ -17,7 +17,7 @@ function prep_ieee()
 
 root = fileparts(mfilename('fullpath'));
 outdir = fullfile(root, 'cache2');
-srcdir = getenv('DSPIT_IEEE_ROOT'); if isempty(srcdir), if exist('X:\all_data','dir'), srcdir='X:\all_data'; else, srcdir=fullfile(fileparts(mfilename('fullpath')),'..','raw_data','all_data'); end; end
+srcdir = getenv('DSPIT_IEEE_ROOT'); if isempty(srcdir), srcdir=fullfile(fileparts(mfilename('fullpath')),'..','raw_data','all_data');; end
 
 ID = {'DATA_01_TYPE01','DATA_02_TYPE02','DATA_03_TYPE02','DATA_04_TYPE02', ...
       'DATA_05_TYPE02','DATA_06_TYPE02','DATA_07_TYPE02','DATA_08_TYPE02', ...

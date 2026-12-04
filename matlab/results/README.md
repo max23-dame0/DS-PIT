@@ -33,7 +33,7 @@ related:
 | `table1_stats.mat` / `table1_stats_log.txt` | `exp_table1_stats.m` | 表 I 三库统计（12 格） |
 | `sigma_mean.mat` / `sigma_mean_log.txt` | `exp_sigma_mean.m` | σ_t 实测均值 2.45 / 2.51 |
 | `winlen.mat` / `winlen_log.txt` | `exp_winlen_cmp.m` | 窗长 4/6/8 s 对照 |
-| `mcu_profile.mat` | `exp_mcu_profile.m` | PC profiling + MCU 周期估算（**未写入论文**，见 `DECISIONS.md` D010） |
+| `mcu_profile.mat` | `exp_mcu_profile.m` | PC profiling + MCU 周期估算（**未写入论文**） |
 | `r3c04_dalia.mat` / `r3c04_wesad.mat` | `exp_r3c04.m` | ACC 参考对照 `tab:accref` |
 | `dalia_activity.mat` | `build_dalia_act.m` | DaLiA 逐窗活动标签（供 `exp_r3c05_v2`） |
 | `ieee_history.mat` | `check_ieee_history.m` | 作者存档 `myErrorN` 数组摘录 |
@@ -42,7 +42,7 @@ related:
 | `perf_table.mat` / `perf_table_log.txt` | `exp_perf_table.m` | **表 III v2 行**（G1 专用脚本，2026-09-17 新增） |
 | `ieee_prior_split.mat` / `ieee_prior_split_log.txt` | `exp_ieee_prior_split.m` | **§8#3** IEEE v1→v2 差距的 2×2 消融（核 × 带宽） |
 | `ieee_prior_arm2_log.txt` | `exp_ieee_prior_arm2.m` | **§8#3** 忠实还原 v1 核构造（计数 → `moving(4)` → log）的对照臂 |
-| `extra_metrics.mat` / `extra_metrics_log.txt` | `exp_extra_metrics.m` | **R3-C14 补充指标**：三库 subject-macro RMSE 与 >5%（pooled 对照值同存于 `.mat`；2026-09-17 新增） |
+| `extra_metrics.mat` / `extra_metrics_log.txt` | `exp_extra_metrics.m` | **补充稳健性指标**：三库 subject-macro RMSE 与 >5%（pooled 对照值同存于 `.mat`；2026-09-17 新增） |
 | `gate_unified.mat` / `gate_unified_log.txt` | `exp_gate_unified.m` | **E1 统一配置 gate 复核**（DaLiA 5.958→7.378、WESAD 5.784→7.286；配对检验 + Holm；2026-09-18 新增） |
 | `ieee_per_record.mat` / `ieee_per_record_log.txt` | `exp_ieee_per_record.m` | **E2 IEEE 逐记录统计**（23 条 MAE/份额、recording-level bootstrap CI [3.75, 11.05]；2026-09-18 新增） |
 | `bias_strata.mat` / `bias_strata_log.txt` | `exp_bias_strata.m` | **E3+E5**：taper×输出滤波 2×2 拆分 + 参考 HR 带分层 + coverage 缺口核验（2026-09-18 新增） |

@@ -54,31 +54,31 @@ def run_all_checks() -> VerificationSuite:
     t1_path = ROOT / "matlab" / "results" / "table1_stats_log.txt"
     t1_txt = t1_path.read_text(encoding="utf-8", errors="replace")
     suite.check_float(
-        "Main Table I: IEEE SPC all-23 total windows (3203)",
+        "Supp Table S5: IEEE SPC all-23 total windows (3203)",
         extract_regex_float(t1_txt, r"IEEE SPC \(all 23\)\s+(\d+)"),
         3203.0,
         tol=0.1,
     )
     suite.check_float(
-        "Main Table I: PPG-DaLiA total windows (64697)",
+        "Supp Table S5: PPG-DaLiA total windows (64697)",
         extract_regex_float(t1_txt, r"DALIA\s+(\d+)\s+mean=\s*89\.43"),
         64697.0,
         tol=0.1,
     )
     suite.check_float(
-        "Main Table I: PPG-DaLiA HR < 60 BPM share (5.79%)",
+        "Supp Table S5: PPG-DaLiA HR < 60 BPM share (5.79%)",
         extract_regex_float(t1_txt, r"DALIA\s+64697.*?<60=\s*([\d.]+)%"),
         5.79,
         tol=0.05,
     )
     suite.check_float(
-        "Main Table I: WESAD total windows (22478)",
+        "Supp Table S5: WESAD total windows (22478)",
         extract_regex_float(t1_txt, r"WESAD\s+(\d+)\s+mean=\s*77\.24"),
         22478.0,
         tol=0.1,
     )
     suite.check_float(
-        "Main Table I: WESAD HR < 60 BPM share (10.80%)",
+        "Supp Table S5: WESAD HR < 60 BPM share (10.80%)",
         extract_regex_float(t1_txt, r"WESAD\s+22478.*?<60=\s*([\d.]+)%"),
         10.80,
         tol=0.05,
@@ -108,7 +108,7 @@ def run_all_checks() -> VerificationSuite:
         tol=0.01,
     )
     suite.check_float(
-        "Main Table III: IEEE SPC All-23 MAE (1.50 BPM)",
+        "Main Table III Note e (Archived LOO-kernel All-23 log; 12/11 ksrc=trainall weighted=1.4395): IEEE SPC All-23 MAE (1.50 BPM)",
         extract_regex_float(v1_txt, r"kernel= train=0\.8744 test=2\.1833 all=([\d.]+)"),
         1.5004,
         tol=0.01,
@@ -152,13 +152,13 @@ def run_all_checks() -> VerificationSuite:
     prior_path = ROOT / "matlab" / "results" / "ieee_prior_split_log.txt"
     prior_txt = prior_path.read_text(encoding="utf-8", errors="replace")
     suite.check_float(
-        "Supp Section S1: Empirical LOXO kernel without causal moving average (16.49 BPM)",
+        "Diagnostic Log (ieee_prior_split_log.txt): Empirical LOXO kernel without causal moving average (16.49 BPM)",
         extract_regex_float(prior_txt, r"v1 config : truth-kernel \+ band 1\.0-3\.0, no taper\s+MAE=([\d.]+)"),
         16.4921,
         tol=0.01,
     )
     suite.check_float(
-        "Supp Section S1: Analytic kernel on [1.0, 3.0] Hz without taper (5.28 BPM)",
+        "Diagnostic Log (ieee_prior_split_log.txt): Analytic kernel on [1.0, 3.0] Hz without taper (5.28 BPM)",
         extract_regex_float(prior_txt, r"analytic\s+\+ band 1\.0-3\.0, no taper\s+MAE=([\d.]+)"),
         5.2779,
         tol=0.01,
@@ -206,13 +206,13 @@ def run_all_checks() -> VerificationSuite:
     traj_path = ROOT / "matlab" / "results" / "a2_fig_traj_arms_log.txt"
     traj_txt = traj_path.read_text(encoding="utf-8", errors="replace")
     suite.check_float(
-        "Main Fig. 5(b): PPG-DaLiA S5 Baseline+SSC MAE (21.11 BPM)",
+        "Trajectory Selection Log (a2_fig_traj_arms_log.txt, full S5; Fig. 5 excerpt 49.0/4.7/3.3): Baseline MAE (21.11 BPM)",
         extract_regex_float(traj_txt, r"S5\s*:\s*base\s+([\d.]+)"),
         21.11,
         tol=0.02,
     )
     suite.check_float(
-        "Main Fig. 5(c): PPG-DaLiA S5 Full DS-PIT MAE (5.22 BPM)",
+        "Trajectory Selection Log (a2_fig_traj_arms_log.txt, full S5): Full DS-PIT MAE (5.22 BPM)",
         extract_regex_float(traj_txt, r"S5\s*:\s*base\s+[\d.]+\s*\|\s*LBP-only\s+[\d.]+\s*\|\s*full\s+([\d.]+)"),
         5.22,
         tol=0.02,
@@ -258,7 +258,7 @@ def run_all_checks() -> VerificationSuite:
         tol=0.02,
     )
     suite.check_float(
-        "Main Section III-E & Supp Table S12: WESAD Stress MAE (13.85 BPM)",
+        "Activity Log (a2_extra_log.txt; cf. Supp Table S12 Stress share 22.2% / 53.3% err.): WESAD Stress MAE (13.85 BPM)",
         extract_regex_float(extra_txt, r"Stress\s+n=\s*\d+\s+share=\s*[\d.]+%\s+MAE=\s*([\d.]+)"),
         13.849,
         tol=0.02,
@@ -290,13 +290,13 @@ def run_all_checks() -> VerificationSuite:
     mcu_path = ROOT / "embedded_cortex_m3" / "results" / "mcu_check_summary.txt"
     mcu_txt = mcu_path.read_text(encoding="utf-8", errors="replace")
     suite.check_float(
-        "Supp Section S2 & S7: STM32F103 Dense K^2 Mean Cycles (4,733,299.4)",
+        "R1 Standalone Kernel Archive (mcu_check_summary.txt): STM32F103 Dense K^2 Mean Cycles (4,733,299.4)",
         extract_regex_float(mcu_txt, r"dense K\^2 ---\s*cycles:.*?mean=([\d.]+)"),
         4733299.4,
         tol=1.0,
     )
     suite.check_float(
-        "Supp Section S2 & S7: STM32F103 Dense K^2 Mean Latency (65.740 ms)",
+        "R1 Standalone Kernel Archive (mcu_check_summary.txt): STM32F103 Dense K^2 Mean Latency (65.740 ms)",
         extract_regex_float(mcu_txt, r"dense K\^2 ---.*?time\s*:.*?mean=([\d.]+)\s*ms"),
         65.740,
         tol=0.01,
@@ -314,7 +314,7 @@ def run_all_checks() -> VerificationSuite:
         tol=0.01,
     )
     suite.check_float(
-        "Main Section III-B.2 & Supp Table S11: STM32F103 Dense/Banded Speedup Ratio (11.17x)",
+        "R1 Standalone Kernel Archive (mcu_check_summary.txt): STM32F103 Dense/Banded Speedup Ratio (11.17x)",
         extract_regex_float(mcu_txt, r"dense/banded mean-cycle ratio =\s*([\d.]+)"),
         11.17,
         tol=0.01,

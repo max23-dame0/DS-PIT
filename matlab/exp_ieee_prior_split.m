@@ -5,7 +5,7 @@ function exp_ieee_prior_split()
 %   v1（原稿，1.50 ± 1.54）与 v2（统一协议，6.796）覆盖**同一批 23 条记录**，
 %   差距来自两处配置变化：
 %     ① 状态转移核：v1 用**其他记录真值轨迹统计出的 LOSO 经验转移矩阵**
-%        （X:\trans_prob.m，60–180 BPM 分箱，见 WFPV_OVD_PISC.m:49）；
+%        （ieee_spc_standard/trans_prob.m，60–180 BPM 分箱，见 WFPV_OVD_PISC.m:49）；
 %        v2 用**解析高斯核**（norm_tm，σ=2），即 v2 严格 training-free。
 %     ② 证据带：v1 为 1.0–3.0 Hz 无斜坡；v2 为 0.75–3.0 Hz + 30 BPM 边斜坡。
 %

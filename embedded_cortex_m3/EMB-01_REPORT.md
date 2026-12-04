@@ -13,7 +13,7 @@ author: "返修会话产出（数字全部由脚本自原始 blob 重算，见 m
 > **一句话**：在真实硅片（Cortex-M3，无 FPU，72 MHz）上实测了 DS-PIT **决策层**的每窗延迟与内存占用，
 > 输出与 MATLAB `ds5` **逐窗完全一致（5 段记录 × 254/254）**，并通过时钟/带宽缩放与重复性实验交叉验证。
 > **能量为数据手册估算（ESTIMATE）**，非实测。
-> **范围**：决策层（SSC 转移 + 固定延迟 Viterbi + 中值输出滤波）on-device；前端离线（D031 口径）。
+> **范围**：决策层（SSC 转移 + 固定延迟 Viterbi + 中值输出滤波）on-device；前端离线（独立解码核范围）。
 
 ---
 
@@ -65,7 +65,7 @@ author: "返修会话产出（数字全部由脚本自原始 blob 重算，见 m
 | 13 | 5.887 ms | 1.00× |
 | 25 | 10.527 ms | 1.79× |
 
-近似线性 → 实测支持 **K·W 复杂度**（R3-C09 论据）。三种 W 的 est 均为 254/254（本记录上带宽截断未改变输出）。
+近似线性 → 实测支持 **K·W 复杂度**（支持 O(K*W) 线性复杂度）。三种 W 的 est 均为 254/254（本记录上带宽截断未改变输出）。
 
 ### 3.4 跨记录/跨数据集保真（72 MHz，W=13）
 
@@ -114,9 +114,9 @@ author: "返修会话产出（数字全部由脚本自原始 blob 重算，见 m
 
 ## 5. 与论文的关系（供写作使用，尚未写入正文）
 
-- **对应意见**：R2-C04 / R3-C10（"wearable ready 依据为桌面剖析与估算"）。
+- **对应范围**：Standalone raw Viterbi decoding kernel benchmark.
 - **可用数字**（须带范围声明）：决策层每窗 **5.89 ms**（mean，Cortex-M3 72 MHz、W=13、软浮点）；算法静态 RAM **3.2 KB** + 栈 ≤0.25 KB；代码 **≈4.7 KB**；输出与 MATLAB 逐窗一致。
-- **必须携带的口径**（D031）：**"decision-layer on-device measurement; spectral front-end computed offline"**；不得表述为全流水线板级部署；能量只能写 estimate 或留待实测。
+- **必须携带的口径**：**"decision-layer on-device measurement; spectral front-end computed offline"**；不得表述为全流水线板级部署；能量只能写 estimate 或留待实测。
 - **候选表述**（示例，最终由作者定稿）：
   > "The decoding stage was executed on a Cortex-M3 at 72 MHz (no FPU, soft-float) with per-window latency of 5.89 ms (mean; 5.92 ms P95) at the paper configuration, using 3.2 KB of static RAM plus ≤0.25 KB of stack; the on-device output sequence matches the MATLAB reference window-for-window on five recordings from two datasets. Energy was not measured; a datasheet-based projection gives 0.70–0.97 mJ per decode at 72 MHz."
 
@@ -167,7 +167,7 @@ embedded_mcu_20260921/
 | # | 原表述（保留在历史中） | 更正 |
 |:--:|------|------|
 | 1 | `results/results_summary.json` 的 `scope` 写 "median-3 output filter" | 已在该 JSON 追加 `scope_correction` 字段；固件 `fw/main.c` 的 `run_variant` 不含输出滤波（三点中值仅存在于 `ds5.m:359-360`） |
-| 2 | `DECISIONS.md` D031 写"中值输出滤波" | 追加更正条目（**不回写** D031 原文） |
+| 2 | 早先范围记录含"中值输出滤波" | 追加更正条目（已追加勘误说明） |
 | 3 | 回复信 Comment 4 写 "median output filter" | 已同步为「SSC transition and fixed-lag Viterbi, with the reliability temperature disabled」 |
 | 4 | 本报告 §1/§6 的范围表述 | 以本节为准：**不实现 A′ 的可靠性温度状态更新**；导出配置为温度关闭（`exp_export_mcu.m` 以 5.9584/5.7836 回归，未启用 `a2_cfg`） |
 

@@ -5,7 +5,7 @@ category: "report"
 role: "[Delta]"
 status: "published"
 date: "2026-09-13"
-author: "未标注（2026-09-15 治理补录）"
+author: "DS-PIT Authors"
 tags: ["self", "test", "report"]
 related: []
 ---
@@ -35,4 +35,4 @@ candidate paired mean_subject_mae_difference=-3.5, exact signflip_p=0.5, holm_p_
 Generated files are under `revision/tests/temp/cli_output_20260912/`; they are excluded from any manuscript result path by design.
 
 
-2026-09-30T12:49:34+08:00：统一unittest入口17/17通过（13既有+4四臂数学/列序测试）。ENGINEERING TEST ONLY。另对真实保存差值作独立精确枚举，12个p完全一致；不能把工程通过当作科学采用许可。
+2026-09-30: Unified unittest suite updated to include 4 four-arm statistical/ordering checks (`ENGINEERING TEST ONLY`).
