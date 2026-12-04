@@ -10,7 +10,7 @@ function exp_winlen_cmp()
 % 产物：results/winlen.mat + results/winlen_log.txt（diary）
 %
 % 复现命令（工作目录 revision/audit/method_dev）：
-%   D:\matlab\bin\matlab.exe -batch "exp_winlen_cmp"
+%   matlab -batch "exp_winlen_cmp"
 root = fileparts(mfilename('fullpath'));
 addpath(root);
 resdir = fullfile(root, 'results');

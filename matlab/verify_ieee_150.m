@@ -12,7 +12,7 @@ function verify_ieee_150()
 %   修复后输出 1.50036 / 1.54004（与 REPRO-01_LOG.md 逐位一致）。
 %
 % 建议复现命令（工作目录 revision/audit/method_dev）：
-%   D:\matlab\bin\matlab.exe -batch "diary('results/verify_ieee_150_log.txt'); verify_ieee_150; diary off"
+%   matlab -batch "diary('results/verify_ieee_150_log.txt'); verify_ieee_150; diary off"
 
 addpath('X:\');                                 % moving.m 位于作者存档根目录
 d = dir('X:\Results\Result_*_WFPV_OVD_PISC.mat');

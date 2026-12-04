@@ -10,7 +10,7 @@ function exp_table1_stats()
 %   ② 现新增 diary 日志 `results/table1_stats_log.txt` 与结构化产物
 %      `results/table1_stats.mat`（结构体 T1，含全部 12 个统计格）。
 %   建议复现命令（工作目录 revision/audit/method_dev）：
-%     D:\matlab\bin\matlab.exe -batch "exp_table1_stats"
+%     matlab -batch "exp_table1_stats"
 root = fileparts(mfilename('fullpath'));
 resdir = fullfile(root, 'results');
 if ~exist(resdir, 'dir'), mkdir(resdir); end
