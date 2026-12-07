@@ -31,9 +31,9 @@ The Python post-processing engine implements:
 - Subject-level nonparametric percentile bootstrap 95% confidence intervals ($B=10{,}000$ resamples, deterministic `--seed`).
 - Exact two-sided paired sign-flip permutation test ($2^N$ exhaustive enumeration for $N=15$ subjects; exact resolution $2^{-14} = 6.10 \times 10^{-5}$) with Holm–Bonferroni step-down multiplicity adjustment.
 
-Example invocation for the four-arm factorial ablation contrasts (Main Fig. 6 & Supp Table S13):
+Example invocation for the four-arm factorial ablation contrasts (Main Fig. 6 & Supp Table S13; requires exported `a2_fig_boxplot.json` vectors from MATLAB):
 ```bash
-python scripts/four_arm_stats.py
+python scripts/four_arm_stats.py --input <a2_fig_boxplot_vectors.json> --output-dir <empty_output_dir> --seed 20260930
 ```
 
 ---
@@ -57,7 +57,7 @@ o.sigma       = 2;        % Micro-scale SSC transition standard deviation (2 BPM
 o.obs_mode    = 'ratio';  % Two-branch amplitude-ratio spectral score
 o.wf_variant  = 'orig';   % Two-branch history-PPG / ACC enhancer (L_WF = 15)
 o.lbp_temp_w  = 1;        % Dynamic observation temperature enabled
-o.lbp_temp_win= 30;       % Causal anchor buffer window (30 frames)
+o.lbp_temp_win= 30;       % Causal reliability EMA horizon L_rel (30 frames = 60 s; anchor buffer N_hist = 15 frames)
 o.lbp_temp_lo = 0.7;      % Minimum temperature tau_min
 o.lbp_temp_hi = 1.3;      % Maximum temperature tau_max
 ```
@@ -94,7 +94,7 @@ run('matlab/exp_a2_extra.m');
 ```
 
 ### C. IEEE SPC 2015 Standard Competition Protocol (`ieee_spc_standard/`)
-To reproduce the standard IEEE SPC 2015 partition results reported in Main Table III (`0.78 ± 0.44 BPM` on 12-Train, `2.10 ± 1.96 BPM` on 10-Test, `2.16 ± 1.87 BPM` on 11-Test, `1.50 ± 1.46 BPM` on All-23):
+To reproduce the standard IEEE SPC 2015 partition results reported in Main Table III (`0.78 ± 0.44 BPM` on 12-Train, `2.10 ± 1.96 BPM` on 10-Test, `2.16 ± 1.87 BPM` on 11-Test, `1.44 ± 1.48 BPM` on 12/11 All-23, `1.50 ± 1.54 BPM` on LOO-23):
 ```matlab
 cd ieee_spc_standard
 WFPV_OVD_PISC

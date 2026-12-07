@@ -13,7 +13,7 @@ function exp_export_mcu()
 % 依赖：cache2（只读，不重建）；ds5.m（dump_logL 注入点，默认关闭）
 % 边界：本脚本不改动任何论文数值；仅导出数据。
 here = fileparts(mfilename('fullpath'));
-addpath(fullfile(here, '..', 'method_dev'));
+addpath(fullfile(here, '..', 'matlab'));
 outdir = fullfile(here, 'results');
 if ~exist(outdir, 'dir'), mkdir(outdir); end
 diary(fullfile(outdir, 'mcu_export_log.txt'));

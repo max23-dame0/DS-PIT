@@ -84,9 +84,9 @@ static int run_record(const char *tag, uint8_t banded,
                       double *sum_mae_opt, double *sum_mae_c2)
 {
     char raw_path[256], tr_path[256], f32_path[256];
-    snprintf(raw_path, sizeof(raw_path), "../../embedded_e2e_20261124/golden/%s_raw_f32.bin", tag);
-    snprintf(tr_path,  sizeof(tr_path),  "../../embedded_e2e_20261124/golden/%s_trace_f64.bin", tag);
-    snprintf(f32_path, sizeof(f32_path), "../../embedded_e2e_20261124/results/host_f32_%s.bin", tag);
+    snprintf(raw_path, sizeof(raw_path), "../../embedded_e2e_float32/golden/%s_raw_f32.bin", tag);
+    snprintf(tr_path,  sizeof(tr_path),  "../../embedded_e2e_float32/golden/%s_trace_f64.bin", tag);
+    snprintf(f32_path, sizeof(f32_path), "../../embedded_e2e_float32/results/host_f32_%s.bin", tag);
 
     FILE *fr = fopen(raw_path, "rb");
     FILE *ft = fopen(tr_path, "rb");

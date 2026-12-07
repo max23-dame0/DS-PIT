@@ -12,7 +12,7 @@ function exp_export_e2e()
 %   Check C: Check B (254 eval windows) vs full-recording cache2 ds5 output
 
 here = fileparts(mfilename('fullpath'));
-mdev = fullfile(here, '..', 'method_dev');
+mdev = fullfile(here, '..', 'matlab');
 addpath(mdev);
 
 dataRoot = getenv('DSPIT_DATA_ROOT');

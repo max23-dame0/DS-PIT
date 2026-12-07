@@ -152,7 +152,7 @@ def run_all_checks() -> VerificationSuite:
     prior_path = ROOT / "matlab" / "results" / "ieee_prior_split_log.txt"
     prior_txt = prior_path.read_text(encoding="utf-8", errors="replace")
     suite.check_float(
-        "Diagnostic Log (ieee_prior_split_log.txt): Empirical LOXO kernel without causal moving average (16.49 BPM)",
+        "Diagnostic Log (ieee_prior_split_log.txt): Empirical LOXO kernel without 4-point centered moving average (16.49 BPM)",
         extract_regex_float(prior_txt, r"v1 config : truth-kernel \+ band 1\.0-3\.0, no taper\s+MAE=([\d.]+)"),
         16.4921,
         tol=0.01,

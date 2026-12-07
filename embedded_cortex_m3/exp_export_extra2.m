@@ -1,7 +1,7 @@
 function exp_export_extra2()
 % EMB-01b（2026-09-21）：额外记录导出第二批（DaLiA S3、WESAD S2）。
 here = fileparts(mfilename('fullpath'));
-addpath(fullfile(here, '..', 'method_dev'));
+addpath(fullfile(here, '..', 'matlab'));
 outdir = fullfile(here, 'results');
 diary(fullfile(outdir, 'mcu_export_extra2_log.txt'));
 fprintf('=== EMB-01 extra2 export start %s ===\n', datestr(now)); %#ok<TNOW1,DATST>

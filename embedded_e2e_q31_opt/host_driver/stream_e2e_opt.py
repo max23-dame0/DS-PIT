@@ -198,7 +198,7 @@ def main():
     args = ap.parse_args()
 
     root = Path(__file__).resolve().parent.parent
-    golden_dir = root.parent / "embedded_e2e_20261124" / "golden"
+    golden_dir = root.parent / "embedded_e2e_float32" / "golden"
     elf = Path(args.elf).resolve()
     mb_addr = find_mailbox_addr(elf, args.nm)
     print(f"[driver] mb_addr=0x{mb_addr:08x} elf={elf.name}")

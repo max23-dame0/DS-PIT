@@ -8,9 +8,9 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-BASELINE_SUMMARY = ROOT.parent / "embedded_e2e_20261124" / "results" / "results_summary_e2e.json"
-GOLDEN_DIR = ROOT.parent / "embedded_e2e_20261124" / "golden"
-E2E01_RESULTS_DIR = ROOT.parent / "embedded_e2e_20261124" / "results"
+BASELINE_SUMMARY = ROOT.parent / "embedded_e2e_float32" / "results" / "results_summary_e2e.json"
+GOLDEN_DIR = ROOT.parent / "embedded_e2e_float32" / "golden"
+E2E01_RESULTS_DIR = ROOT.parent / "embedded_e2e_float32" / "results"
 
 STAGE_NAMES = [
     "S1_frontend",

@@ -12,7 +12,7 @@
     ],
     "exported_configuration": "Temperature disabled. exp_export_mcu.m regressed against 5.9584/5.7836 and did not enable a2_cfg. ds5.m:257 stores logL before the temperature multiplication at ds5.m:259-264, so adding a2_cfg to the export script alone would not make the exported observations temperature-aware.",
     "unaffected": "The measured timing, the window-for-window fidelity (254/254) and the byte-level rebuild/replay reproducibility are unaffected.",
-    "evidence": "revision/audit/REVISION_ALIGNMENT_20260923.md section A.3"
+    "evidence": "embedded_cortex_m3/EMB-01_REPORT.md (scope verification)"
   },
   "notes": [
     "Energy values are ESTIMATES (datasheet typical current x measured time), not measurements.",

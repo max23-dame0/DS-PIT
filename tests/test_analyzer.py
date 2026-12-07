@@ -22,13 +22,14 @@ def read_csv(path):
 
 
 class AnalyzerTest(unittest.TestCase):
+    def make_workdir(self, prefix="analyzer-test-"):
+        work = Path(tempfile.mkdtemp(prefix=prefix, dir=FIXTURES))
+        self.addCleanup(shutil.rmtree, work, True)
+        return work
+
     def run_fixture(self, pred=None, expected=None, **kwargs):
-        out = Path(tempfile.mkdtemp(prefix="analyzer-test-", dir=FIXTURES))
-        try:
-            return out, analyze(pred or FIXTURES / "predictions.csv", expected or FIXTURES / "expected_windows.csv", out, make_figures=False, bootstrap=kwargs.pop("bootstrap", 200), permutations=kwargs.pop("permutations", 200), **kwargs)
-        except Exception:
-            shutil.rmtree(out, ignore_errors=True)
-            raise
+        out = self.make_workdir()
+        return out, analyze(pred or FIXTURES / "predictions.csv", expected or FIXTURES / "expected_windows.csv", out, make_figures=False, bootstrap=kwargs.pop("bootstrap", 200), permutations=kwargs.pop("permutations", 200), **kwargs)
 
     def test_macro_differs_from_window_pooled_and_sessions_merge_by_subject(self):
         out, _ = self.run_fixture(states=[60, 80, 100, 120])
@@ -54,7 +55,7 @@ class AnalyzerTest(unittest.TestCase):
         self.assertEqual(pair["holm_p_by_dataset"], "0.5")
 
     def test_explicit_baseline_config_can_differ_from_candidate(self):
-        work = Path(tempfile.mkdtemp(dir=FIXTURES))
+        work = self.make_workdir()
         rows = read_csv(FIXTURES / "predictions.csv")
         for row in rows:
             row["config_id"] = "base-cfg" if row["method"] == "baseline" else "candidate-cfg"
@@ -68,7 +69,7 @@ class AnalyzerTest(unittest.TestCase):
         self.assertEqual(pair["baseline_config_id"], "base-cfg")
 
     def test_missing_predictions_stay_in_denominator_and_zero_valid_is_blank(self):
-        pred = Path(tempfile.mkdtemp(dir=FIXTURES)) / "missing.csv"
+        pred = self.make_workdir() / "missing.csv"
         rows = read_csv(FIXTURES / "predictions.csv")
         rows = [r for r in rows if not (r["method"] == "candidate" and r["subject_id"] == "S01" and r["recording_id"] == "R01" and r["window_id"] == "W1")]
         with pred.open("w", newline="", encoding="utf-8") as h:
@@ -85,7 +86,7 @@ class AnalyzerTest(unittest.TestCase):
         self.assertEqual(pair["signflip_p"], "")
 
     def test_all_predictions_failed_keeps_blank_mae(self):
-        work = Path(tempfile.mkdtemp(dir=FIXTURES)); rows = read_csv(FIXTURES / "predictions.csv")
+        work = self.make_workdir(); rows = read_csv(FIXTURES / "predictions.csv")
         failed = []
         for row in rows:
             if row["method"] == "candidate":
@@ -99,7 +100,7 @@ class AnalyzerTest(unittest.TestCase):
         self.assertEqual(agg["subject_macro_mae"], ""); self.assertEqual(agg["n_missing_subjects"], "2")
 
     def test_failure_episodes_respect_invalid_reference_recording_and_manifest_gaps(self):
-        work = Path(tempfile.mkdtemp(dir=FIXTURES))
+        work = self.make_workdir()
         expected_rows = read_csv(FIXTURES / "expected_windows.csv")
         # Make S01/R01/W2 an invalid-reference separator and S02/R01 two windows with a manifest gap.
         expected_rows[1]["reference_bpm"] = ""
@@ -132,7 +133,7 @@ class AnalyzerTest(unittest.TestCase):
         self.assertEqual(len(s2), 2)  # W1 -> W3 is a manifest/time gap.
 
     def test_failure_episode_merges_adjacent_failed_and_missing_windows(self):
-        work = Path(tempfile.mkdtemp(dir=FIXTURES))
+        work = self.make_workdir()
         expected_rows = []
         for i, (start, end, target, ref) in enumerate(((0, 8, 4, 70), (8, 16, 12, 80), (16, 24, 20, 90), (24, 32, 28, 100)), 1):
             expected_rows.append({"dataset": "SYNTH", "subject_id": "S01", "recording_id": "R-MERGE", "window_id": f"W{i}",
@@ -160,7 +161,7 @@ class AnalyzerTest(unittest.TestCase):
     def test_success_time_and_activity_metadata_mismatch_rejected(self):
         source = read_csv(FIXTURES / "predictions.csv")
         for field, value in (("available_time_s", "7"), ("activity", "activity-mismatch")):
-            work = Path(tempfile.mkdtemp(dir=FIXTURES)); rows = [dict(r) for r in source]; rows[0][field] = value
+            work = self.make_workdir(); rows = [dict(r) for r in source]; rows[0][field] = value
             pred = work / "bad.csv"
             with pred.open("w", newline="", encoding="utf-8") as h:
                 writer = csv.DictWriter(h, fieldnames=rows[0].keys()); writer.writeheader(); writer.writerows(rows)
@@ -168,7 +169,7 @@ class AnalyzerTest(unittest.TestCase):
                 analyze(pred, FIXTURES / "expected_windows.csv", work / "out", make_figures=False)
 
     def test_svg_fallback_is_step_ecdf_with_axes_and_group_hash(self):
-        work = Path(tempfile.mkdtemp(dir=FIXTURES))
+        work = self.make_workdir()
         group = ("SYNTH", "test", "m/a", "default", "cfg")
         subject_rows = [{"subject_id": "S01", "mae": 1.5}, {"subject_id": "S02", "mae": 3.0}]
         window_rows = [{"abs_error": 1.0}, {"abs_error": 1.0}, {"abs_error": 3.0}]
@@ -183,13 +184,13 @@ class AnalyzerTest(unittest.TestCase):
 
     def test_repeated_and_reference_mismatch_rejected(self):
         pred_rows = read_csv(FIXTURES / "predictions.csv")
-        pred = Path(tempfile.mkdtemp(dir=FIXTURES)) / "dup.csv"
+        pred = self.make_workdir() / "dup.csv"
         with pred.open("w", newline="", encoding="utf-8") as h:
             writer = csv.DictWriter(h, fieldnames=pred_rows[0].keys()); writer.writeheader(); writer.writerows(pred_rows + [pred_rows[0]])
         with self.assertRaises(InputError):
             self.run_fixture(pred=pred)
 
-        bad = Path(tempfile.mkdtemp(dir=FIXTURES)) / "reference.csv"
+        bad = self.make_workdir() / "reference.csv"
         rows = list(pred_rows); rows[0] = dict(rows[0]); rows[0]["reference_bpm"] = "71"
         with bad.open("w", newline="", encoding="utf-8") as h:
             writer = csv.DictWriter(h, fieldnames=rows[0].keys()); writer.writeheader(); writer.writerows(rows)
@@ -203,7 +204,7 @@ class AnalyzerTest(unittest.TestCase):
         self.assertEqual((out1 / "paired_comparisons.csv").read_text(), (out2 / "paired_comparisons.csv").read_text())
 
     def test_all_reference_invalid_has_blank_metrics_and_zero_denominator(self):
-        work = Path(tempfile.mkdtemp(dir=FIXTURES))
+        work = self.make_workdir()
         expected_rows = read_csv(FIXTURES / "expected_windows.csv")[:1]
         expected_rows[0]["reference_bpm"] = ""
         expected = work / "expected.csv"
@@ -222,7 +223,7 @@ class AnalyzerTest(unittest.TestCase):
         self.assertEqual(agg["subject_macro_mae"], "")
 
     def test_one_subject_ci_marked_insufficient_and_output_dir_is_not_reused(self):
-        work = Path(tempfile.mkdtemp(dir=FIXTURES))
+        work = self.make_workdir()
         expected_rows = [r for r in read_csv(FIXTURES / "expected_windows.csv") if r["subject_id"] == "S02"]
         pred_rows = [r for r in read_csv(FIXTURES / "predictions.csv") if r["method"] == "baseline" and r["subject_id"] == "S02"]
         expected = work / "expected.csv"; pred = work / "predictions.csv"

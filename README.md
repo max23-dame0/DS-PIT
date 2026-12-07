@@ -22,8 +22,8 @@ Wrist-worn photoplethysmography (PPG) heart rate (HR) monitoring in daily life a
    - Applies a two-branch amplitude-ratio enhancer ($L_{\text{WF}}=15$) fusing historical-PPG and tri-axial ACC reference spectral suppression via normalized ratio weighting.
    - Linearly interpolates the enhanced spectrum onto $K=161$ discrete HR states ($40\text{--}200\text{ BPM}$, $1\text{-BPM}$ resolution).
 2. **Stage 2 — Dual-Scale Fixed-Lag Viterbi Tracker**:
-   - **Macro-Scale Long-Term Bayesian Prior (LBP)**: Restricts spectral evidence to $[0.75, 3.0]\text{ Hz}$ ($45\text{--}180\text{ BPM}$) with a symmetric $30\text{-BPM}$ linear edge taper and modulates observation temperature $\tau_t \in [0.7, 1.3]$ using the deviation $d_t$ from a causal 30-frame running anchor $\mathcal{B}_t$ ($\tau_t=1$ during the initial 15-frame warmup).
-   - **Micro-Scale Short-Term Smoothness Constraint (SSC)**: Enforces beat-to-beat continuity via a zero-drift Gaussian transition kernel ($\sigma_{\text{SSC}}=2\text{ BPM}$), decoded by a banded fixed-lag Viterbi smoother ($W_{\text{band}}=13, D=3$, 4-s decoder lookahead) followed by a **centered 3-point median filter** (6.4-s total algorithmic lookahead including 0.4-s resampling group delay; 14.4-s nominal initial wait).
+   - **Macro-Scale Long-Term Bayesian Prior (LBP)**: Restricts spectral evidence to $[0.75, 3.0]\text{ Hz}$ ($45\text{--}180\text{ BPM}$) with a symmetric $30\text{-BPM}$ linear edge taper and modulates observation temperature $\tau_t \in [0.7, 1.3]$ using the deviation $d_t$ from a causal 15-frame (30-s) running anchor $\mathcal{B}_t$ ($\tau_t=1$ during the initial 15-frame warmup) smoothed by a 30-frame (60-s) reliability EMA.
+   - **Micro-Scale Short-Term Spectral Constraint (SSC)**: Enforces beat-to-beat continuity via a zero-drift Gaussian transition kernel ($\sigma_{\text{SSC}}=2\text{ BPM}$), decoded by a banded fixed-lag Viterbi smoother ($W_{\text{band}}=13, D=3$, 4-s decoder lookahead) followed by a **centered 3-point median filter** (6.4-s total algorithmic lookahead including 0.4-s resampling group delay; 14.4-s nominal initial wait).
 
 ---
 
@@ -38,24 +38,25 @@ Under the standard IEEE Signal Processing Cup (SPC) 2015 competition partition p
 | **12-Recording Training Set** | S01–S12 | **0.78 $\pm$ 0.44** | 0.72 |
 | **10-Recording Test Set** (rec. 14–23, excl. #13 `DATA_S04_T01`) | 10 Test | **2.10 $\pm$ 1.96** | 1.31 |
 | **Full 11-Recording Test Set** | 11 Test | **2.16 $\pm$ 1.87** | 1.56 |
-| **All 23 Recordings Combined** | All 23 | **1.50 $\pm$ 1.46** | 1.00 |
+| **All 23 Recordings Combined (12/11)** | All 23 | **1.44 $\pm$ 1.48** | 1.00 |
+| **All 23 Recordings (LOO-23 Ablation)** | All 23 | **1.50 $\pm$ 1.54** | 1.00 |
 
-*Note:* The 12-Train (`0.78`) and 11-Test (`2.16`) competition rows correspond to the `ksrc=trainall` partition (`1.44` weighted mean in `results_v1_summary.txt`), whereas `1.50 ± 1.46` is the retained All-23 macro entry in Main Table III Note `e`.
+*Note:* The 12-Train (`0.78`) and 11-Test (`2.16`) competition rows correspond to the `ksrc=trainall` partition (`1.44 ± 1.48` weighted macro across all 23 recordings in `results_v1_summary.txt`), whereas `1.50 ± 1.54` is the LOO-23 ablation macro average in Main Table III Note `e` and Section III-C.
 
 ### B. Unconstrained Multi-Hour Daily-Life Generalization (Unified Zero-Retuning Configuration)
-Evaluated across **87,130 valid evaluation windows** (87,175 sliding steps across 30 subjects, `60.10 h` total) using a single frozen, training-free parameter set (`matlab/a2_cfg.m`, no subject-specific tuning or ground-truth transition training):
+Evaluated across **87,130 valid evaluation windows** (87,175 reference-valid windows across 30 subjects; 108,172 2-s blocks, `60.10 h` total) using a single frozen, training-free parameter set (`matlab/a2_cfg.m`, no subject-specific tuning or ground-truth transition training):
 | Dataset | Subjects / Windows | Subject-Macro MAE $\pm$ SD (BPM) | Median (IQR) MAE (BPM) | Subject-Macro RMSE (BPM) | Coverage |
 |:---|:---:|:---:|:---:|:---:|:---:|
 | **PPG-DaLiA** | 15 subjects / 64,697 windows (64,652 valid) | **5.83 $\pm$ 2.18** | **5.23 (2.61)** | 11.11 | 99.93% |
 | **WESAD** | 15 subjects / 22,478 windows | **5.76 $\pm$ 3.24** | **4.97 (4.27)** | 9.86 | 100.00% |
-| **IEEE SPC (Zero-Retuning)** | 23 recordings / 3,203 windows | **6.77 $\pm$ 9.22** | **3.17 (2.67)** | 10.28 | 97.81% |
+| **IEEE SPC (Zero-Retuning)** | 23 recordings / 3,203 windows | **6.77 $\pm$ 9.22** | **3.77 (2.64)** | 10.28 | 97.81% |
 
 ### C. Real-Hardware Embedded MCU Profiling (STM32F103, 72-MHz ARM Cortex-M3, No FPU)
 We separate **three explicit embedded measurement scopes** (SWD SRAM replay; live optical/IMU drivers, wireless radio, and direct hardware energy metering excluded, with energy derived solely from STM32F103 datasheet typical current projections):
 
 | Implementation Scope | Directory | Pooled Latency (2-s Hop) | Duty Factor | Algo Static RAM / Stack | Flash (Algo / Total FW) | Scope & Full-Cohort Parity |
 |:---|:---|:---:|:---:|:---:|:---:|:---|
-| **R1 Standalone Raw Kernel ($\tau_t=1$)** | `embedded_cortex_m3/` | **5.887 ms** (dense 65.74 ms) | 0.29% (kernel only) | 3.2 kB RAM / 256 B stack (8.08 kB SRAM w/ test harness) | $\approx$4.7 kB code | Stage-2 banded Viterbi ($W=13$) on offline obs. only (`S1–S4`, `S6`, $\tau_t$ excl.); `254/254` exact |
+| **R1 Standalone Raw Kernel ($\tau_t=1$)** | `embedded_cortex_m3/` | **5.887 ms** (dense 65.74 ms) | 0.29% (kernel only) | 3.2 kB RAM / 256 B stack (7.59 kB SRAM w/ test harness: 4,116 B `.data` + 3,220 B `.bss` + 256 B stack) | $\approx$4.7 kB code | Stage-2 banded Viterbi ($W=13$) on offline obs. only (`S1–S4`, `S6`, $\tau_t$ excl.); `254/254` exact |
 | **R2 Full End-to-End DSP (`float32` `-O2`)** | `embedded_e2e_float32/` | **208.44 ms** (P95 224.01 ms; DaLiA 223.71 / WESAD 185.52) | 10.42% | **26.6 kB** (26,556 B) / 2.2 kB stack (2,192 B) | **21.8 kB** / 22.8 kB | Complete **S1–S6** DSP chain (`float32` soft-float); C99 MAE **5.827 / 5.760 BPM** (30 subj.) |
 | **R2 Full End-to-End DSP (`Q31` `-O3`)** | `embedded_e2e_q31_opt/` | **27.06 ms** (**7.70$\times$ speedup**; P95 28.88 ms; 30-subj. MCU **26.64 ms**) | **1.35%** (30-subj. **1.33%**) | **26.4 kB** (26,416 B) / **1.5 kB** stack (1,528 B) | **26.8 kB** / **27.8 kB** | Complete **S1–S6** fixed-point (`Q50/Q31/Q16` + pruned FFT + sym.\ FIR); C99 MAE **5.821 / 5.758 BPM**; **`15,253/15,253 (100%)`** MCU match |
 
@@ -91,7 +92,7 @@ DS-PIT/
 │
 ├─ ieee_spc_standard/                # Standard IEEE SPC 2015 competition protocol (Main Table III)
 │  ├─ WFPV_OVD_PISC.m                # Standard partition protocol driver
-│  ├─ trans_prob.m / moving.m        # Empirical transition matrix & causal moving filter
+│  ├─ trans_prob.m / moving.m        # Empirical transition matrix & 4-point centered moving average
 │  ├─ results_v1_summary.txt         # Summary MAE across 12-Train, 10-Test, 11-Test, and All-23
 │  └─ Results/                       # Saved per-recording predictions (Result_1.mat .. Result_23.mat)
 │
@@ -158,7 +159,7 @@ run_all_experiments('recompute_all') % Re-executes all experiment drivers and re
 |:---|:---|:---|:---|
 | **Main Table I & Supp Table S5** | Dataset characteristics & HR distribution ($<60$ / $>180$ BPM share in Table S5) | `matlab/exp_table1_stats.m` | `matlab/results/table1_stats_log.txt` |
 | **Main Table II** | Unified frozen hyperparameter table | `matlab/a2_cfg.m` | `matlab/a2_cfg.m` |
-| **Main Table III & Sec. III-B.1** | IEEE SPC 2015 standard competition benchmark ($0.78 / 2.10 / 2.16 / 1.50$ BPM) | `ieee_spc_standard/WFPV_OVD_PISC.m` | `ieee_spc_standard/results_v1_summary.txt` |
+| **Main Table III & Sec. III-B.1** | IEEE SPC 2015 standard competition benchmark ($0.78 / 2.10 / 2.16$ BPM; 12/11 `1.44`, LOO-23 `1.50`) | `ieee_spc_standard/WFPV_OVD_PISC.m` | `ieee_spc_standard/results_v1_summary.txt` |
 | **Main Table III & Sec. III-B.1** | Unified generalization on PPG-DaLiA ($5.83 \pm 2.18$) & WESAD ($5.76 \pm 3.24$) | `matlab/exp_a2_core.m` | `matlab/results/a2_core_log.txt` |
 | **Main Fig. 6, Sec. III-C & Supp Table S13** | Four-arm factorial ablation (Baseline, +SSC, +LBP, Full DS-PIT) | `matlab/exp_a2_fig_boxplot.m`, `scripts/four_arm_stats.py` | `matlab/results/a2_fig_boxplot_macro_lbp_log.txt` |
 | **Main Fig. 5 & Sec. III-C** | Representative HR tracking trajectory (PPG-DaLiA Subject S5) | `matlab/exp_a2_fig_traj_arms.m` | `matlab/results/a2_fig_traj_arms_log.txt` |
@@ -201,6 +202,22 @@ See [REPRODUCIBILITY_GUIDE.md](REPRODUCIBILITY_GUIDE.md) for detailed step-by-st
 
 ---
 
-## 7. License
+## 7. Citation
+
+If you find this repository or the DS-PIT framework useful in your research, please cite:
+
+```bibtex
+@article{ma2026dspit,
+  author  = {Ma, Xiao and Meng, Danqi and Hu, Rui and Meng, Xiuyuan and Yang, Jianfeng},
+  title   = {A Dual-Scale Tracking Framework for Robust PPG-based Heart Rate Estimation in Daily Life and Exercise},
+  journal = {IEEE Journal of Biomedical and Health Informatics},
+  year    = {2026},
+  note    = {Manuscript JBHI-01577-2026 (under minor revision)}
+}
+```
+
+---
+
+## 8. License
 
 This project is released under the [MIT License](LICENSE).

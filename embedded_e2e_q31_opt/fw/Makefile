@@ -46,4 +46,8 @@ fw_m4f.bin: fw_m4f.elf
 	$(OBJCOPY) -O binary $< $@
 
 clean:
+ifeq ($(OS),Windows_NT)
 	cmd /c "del /Q *.o fw_*.elf fw_*.bin fw_*.map 2>nul & exit /b 0"
+else
+	rm -f *.o fw_*.elf fw_*.bin fw_*.map
+endif

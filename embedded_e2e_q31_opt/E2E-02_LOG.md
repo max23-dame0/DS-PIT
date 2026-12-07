@@ -10,15 +10,15 @@ author: "R2 小修会话"
 
 # E2E-02 审计执行日志（只追加，不改写历史）
 
-> **目的**：按时间顺序完整记录从 R2 小修基线本地检查点封存，到在隔离工作区 `revision/audit/embedded_e2e_opt_20261124/` 执行四项加速优化、主机数值门禁校验、STM32F103 真机 SWD 实测及 Cortex-M4F 静态验证的全过程。
+> **目的**：按时间顺序完整记录从 R2 小修基线本地检查点封存，到在工作区 `embedded_e2e_q31_opt/` 执行四项加速优化、主机数值门禁校验、STM32F103 真机 SWD 实测及 Cortex-M4F 静态验证的全过程。
 
 ---
 
 ## 条目 1（Stage A）：R2 交付件与 E2E-01 基线本地 Git 检查点封存
 
 - 核对 [../embedded_e2e_float32/MANIFEST_SHA256.txt](../embedded_e2e_float32/MANIFEST_SHA256.txt) 存在且工作树无残留临时文件。
-- 于分支 `jbhi_minor_revision_kernel` 执行 `git add -A && git commit -m "checkpoint(R2): freeze minor revision deliverables and E2E-01 float32 Cortex-M3 baseline (208.44 ms)"`，生成检查点提交 `79d6b9d72633d38f5cb0a91f47ebc0fa0859f138`，并确认 `git status --short` 为空（严格遵守 Rule 11，未执行 `git push`）。
-- 更新根级 `.gitignore`，忽略 `revision/audit/embedded_e2e_opt_20261124/{fw/*.o,host_test/*.exe,host_test/*.o,results/*_raw*.bin}` 构建与临时二进制产物。
+- 封存 R2 交付件与 E2E-01 基线本地 Git 检查点（`"checkpoint(R2): freeze minor revision deliverables and E2E-01 float32 Cortex-M3 baseline (208.44 ms)"`）。
+- 更新 `.gitignore`，忽略 `embedded_e2e_q31_opt/{fw/*.o,host_test/*.exe,host_test/*.o,results/*_raw*.bin}` 构建与临时二进制产物。
 
 ## 条目 2（Stage B）：离线查找表生成、定点预仿真与工程除错
 
@@ -66,7 +66,7 @@ author: "R2 小修会话"
 
 ## 条目 7（Stage G）：`fw_q31_opt.elf` 真实 STM32F103 扩展实测（30 人前缀 + 2 条多小时完整耐力回放）
 
-- 检查点 `4e05e28b`（Phase 1：将 `E2E-02` `Q31` 与 30 人 C99 核验并入 R2 全套稿件与答复件）提交并推送至 `origin/jbhi_minor_revision_kernel` 后，严格保持 `fw/fw_q31_opt.elf` 零改动，编写并运行 [host_driver/stream_q31_enriched.py](host_driver/stream_q31_enriched.py) 对真机 STM32F103（72 MHz，`adapter speed 1800`，通过环境变量 `DSPIT_DATA_ROOT` 读取数据，OpenOCD 临时日志写入系统临时目录并清理）完成三组实测，单次运行产物存 [results/mcu_q31_enriched/](results/mcu_q31_enriched/)：
+- 在将 `E2E-02` `Q31` 与 30 人 C99 核验并入 R2 全套稿件与答复件后，严格保持 `fw/fw_q31_opt.elf` 零改动，编写并运行 [host_driver/stream_q31_enriched.py](host_driver/stream_q31_enriched.py) 对真机 STM32F103（72 MHz，`adapter speed 1800`，通过环境变量 `DSPIT_DATA_ROOT` 读取数据，OpenOCD 临时日志写入系统临时目录并清理）完成三组实测，单次运行产物存 [results/mcu_q31_enriched/](results/mcu_q31_enriched/)：
   1. **`--part dalia15`**（PPG-DaLiA `S1`–`S15` 各前 261 块，共 `3,855` 稳态步）：15/15 通过，均值 `28.641 ms`（范围 `28.470`–`28.797 ms`，占空比 `1.43%`，P95 `28.957 ms`），栈 HWM 全 `1,528 B`，与 `run_full30_q31opt.exe` 一致 **`3,810/3,810 (100%)`**。
   2. **`--part wesad15`**（WESAD `S2`–`S11, S13`–`S17` 各前 261 块，共 `3,855` 稳态步）：15/15 通过，均值 `24.633 ms`（范围 `24.364`–`24.705 ms`，占空比 `1.23%`，P95 `24.817 ms`），栈 HWM 全 `1,528 B`，与宿主一致 **`3,810/3,810 (100%)`**；30 人合并均值 `26.637 ms`（P95 `28.890 ms`，占空比 `1.33%`，`7,620/7,620` 一致）。
   3. **`--part endurance2`**（`DaLiA S1` 完整 `4,607` 块 / `2.56 h` + `WESAD S2` 完整 `3,041` 块 / `1.69 h`）：均实现与宿主完整序列 `100%` 逐窗匹配（`4,600/4,600` @ `MAE = 5.0737 BPM`，`3,033/3,033` @ `MAE = 3.4923 BPM`，vs 宿主误差均 `0.0000 BPM`）；均值耗时 `28.697 ms` / `24.605 ms`，`Q4 - Q1` 稳态均值漂移 `-0.0361 ms` / `-0.1862 ms`，栈 HWM 恒定 `1,528 B`。

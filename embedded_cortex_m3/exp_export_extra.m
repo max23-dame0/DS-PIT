@@ -10,7 +10,7 @@ function exp_export_extra()
 %   mcu_logL_ws1.bin / mcu_ref_est_ws1.txt    —— WESAD S1
 %   mcu_export_extra_log.txt                  —— diary
 here = fileparts(mfilename('fullpath'));
-addpath(fullfile(here, '..', 'method_dev'));
+addpath(fullfile(here, '..', 'matlab'));
 outdir = fullfile(here, 'results');
 diary(fullfile(outdir, 'mcu_export_extra_log.txt'));
 fprintf('=== EMB-01 extra export start %s ===\n', datestr(now)); %#ok<TNOW1,DATST>

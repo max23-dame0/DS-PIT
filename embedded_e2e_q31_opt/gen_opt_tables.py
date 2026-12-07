@@ -5,7 +5,7 @@ import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-BASE_E2E = ROOT.parent / "embedded_e2e_20261124"
+BASE_E2E = ROOT.parent / "embedded_e2e_float32"
 
 
 def parse_tables_h(path: Path):

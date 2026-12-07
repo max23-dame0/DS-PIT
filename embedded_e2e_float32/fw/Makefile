@@ -32,4 +32,8 @@ $(TARGET).bin: $(TARGET).elf
 	$(OBJCOPY) -O binary $(TARGET).elf $(TARGET).bin
 
 clean:
+ifeq ($(OS),Windows_NT)
 	cmd /c "del /Q *.o fw.elf fw.bin fw.map 2>nul & exit /b 0"
+else
+	rm -f *.o fw.elf fw.bin fw.map
+endif

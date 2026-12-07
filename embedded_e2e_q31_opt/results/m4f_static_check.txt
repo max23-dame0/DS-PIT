@@ -2,7 +2,7 @@
 NOTE: Static cross-compile & disassembly check ONLY; runtime NOT hardware-measured (no M4F board).
 
 --- arm-none-eabi-size -A ---
-revision/audit/embedded_e2e_opt_20261124/fw/fw_m4f.elf  :
+embedded_e2e_q31_opt/fw/fw_m4f.elf  :
 section            size        addr
 .isr_vector          64   134217728
 .text             24148   134217792

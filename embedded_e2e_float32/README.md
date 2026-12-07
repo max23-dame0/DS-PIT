@@ -28,4 +28,4 @@ Outputs `fw.elf`, `fw.bin`, and `fw.map`.
 cd host_test
 make
 ```
-Builds `test_f64.exe` (`-DREAL_DOUBLE`) and `test_f32.exe` (`float32`). See [`E2E-01_REPORT.md`](E2E-01_REPORT.md) and [`REPRODUCTION.md`](REPRODUCTION.md) for complete protocols and boundary disclosures (SWD memory replay excludes live optical/IMU drivers, wireless radio, and direct energy measurement).
+Builds `test_f64.exe` (`-DREAL_DOUBLE`) and `test_f32.exe` (`float32`). See [`E2E-01_REPORT.md`](E2E-01_REPORT.md) (Chinese audit report) and [`REPRODUCTION.md`](REPRODUCTION.md) for complete protocols and boundary disclosures (SWD memory replay excludes live optical/IMU drivers, wireless radio, and direct energy measurement).

@@ -36,4 +36,4 @@ python eval_full30.py
 python analyze_q31_enriched.py
 ```
 
-See [`E2E-02_REPORT.md`](E2E-02_REPORT.md) and [`E2E-02_LOG.md`](E2E-02_LOG.md) for module-by-module memory accounting, Cortex-M4F static disassembly verification (static check only, not hardware-measured), and explicit SWD replay scope disclosures.
+See [`E2E-02_REPORT.md`](E2E-02_REPORT.md) and [`E2E-02_LOG.md`](E2E-02_LOG.md) (Chinese audit logs) for module-by-module memory accounting, Cortex-M4F static disassembly verification (static check only, not hardware-measured), and explicit SWD replay scope disclosures.

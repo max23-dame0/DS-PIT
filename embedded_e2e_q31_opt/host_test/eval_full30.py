@@ -13,16 +13,17 @@ import scipy.io
 
 HERE = Path(__file__).resolve().parent
 OPT_ROOT = HERE.parent
-REPO_ROOT = OPT_ROOT.parents[2] if len(OPT_ROOT.parents) > 2 else OPT_ROOT.parent
+REPO_ROOT = OPT_ROOT.parent
 RESULTS_DIR = OPT_ROOT / "results"
-MDEV_RESULTS = REPO_ROOT / "revision" / "audit" / "method_dev" / "results"
+MDEV_RESULTS = REPO_ROOT / "matlab" / "results"
 E2E02_SUMMARY = RESULTS_DIR / "results_summary_e2e_opt.json"
-E2E01_SUMMARY = OPT_ROOT.parent / "embedded_e2e_20261124" / "results" / "results_summary_e2e.json"
+E2E01_SUMMARY = REPO_ROOT / "embedded_e2e_float32" / "results" / "results_summary_e2e.json"
 
+EXE = ".exe" if os.name == "nt" else ""
 VARIANTS = [
-    ("e2e01", HERE / "run_full30_e2e01.exe"),
-    ("f32opt", HERE / "run_full30_f32opt.exe"),
-    ("q31opt", HERE / "run_full30_q31opt.exe"),
+    ("e2e01", HERE / f"run_full30_e2e01{EXE}"),
+    ("f32opt", HERE / f"run_full30_f32opt{EXE}"),
+    ("q31opt", HERE / f"run_full30_q31opt{EXE}"),
 ]
 
 WESAD_IDS = ["S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S13", "S14", "S15", "S16", "S17"]
@@ -67,14 +68,23 @@ def load_matlab_ref():
     return ref, dalia_act
 
 
+def resolve_dataset_dir(data_root: Path, candidates):
+    for name in candidates:
+        cand = data_root / name
+        if cand.exists():
+            return cand
+    return None
+
+
 def load_subject_raw(data_root: Path, dataset: str, subj_idx_1b: int, dalia_act):
     if dataset == "dalia":
         sid = f"S{subj_idx_1b}"
-        d_mat = scipy.io.loadmat(data_root / "PPG-dalia" / "PPG_data" / f"{sid}.mat")
+        dalia_dir = resolve_dataset_dir(data_root, ("PPG-DaLiA", "PPG-dalia"))
+        d_mat = scipy.io.loadmat(dalia_dir / "PPG_data" / f"{sid}.mat")
         sig = np.asarray(d_mat["sig"], dtype=np.float64)
         ppg = sig[0, :]
         acc = sig[2:5, :]  # shape (3, n_ppg)
-        g_mat = scipy.io.loadmat(data_root / "PPG-dalia" / "BPM_data" / f"{sid}_BPMtrace.mat")
+        g_mat = scipy.io.loadmat(dalia_dir / "BPM_data" / f"{sid}_BPMtrace.mat")
         gt = np.asarray(g_mat["BPM0"], dtype=np.float64).ravel()
         act = np.asarray(dalia_act[subj_idx_1b - 1], dtype=np.float64).ravel()
         if len(act) < len(gt):
@@ -83,7 +93,8 @@ def load_subject_raw(data_root: Path, dataset: str, subj_idx_1b: int, dalia_act)
         n_blocks = len(ppg) // 250
     else:
         sid = WESAD_IDS[subj_idx_1b - 1]
-        w_mat = scipy.io.loadmat(data_root / "PPG-WESAD" / f"{sid}.mat")
+        wesad_dir = resolve_dataset_dir(data_root, ("WESAD", "PPG-WESAD"))
+        w_mat = scipy.io.loadmat(wesad_dir / f"{sid}.mat")
         ppg = np.asarray(w_mat["BVP"], dtype=np.float64).ravel()
         aa = np.asarray(w_mat["ACC"], dtype=np.float64)
         if aa.shape[0] == 3 and aa.shape[1] != 3:
@@ -174,8 +185,8 @@ def main():
     if not data_root_str:
         raise SystemExit("Environment variable DSPIT_DATA_ROOT must point to the dataset root directory.")
     data_root = Path(data_root_str)
-    if not (data_root / "PPG-dalia").exists() or not (data_root / "PPG-WESAD").exists():
-        raise SystemExit("DSPIT_DATA_ROOT does not contain PPG-dalia and PPG-WESAD.")
+    if resolve_dataset_dir(data_root, ("PPG-DaLiA", "PPG-dalia")) is None or resolve_dataset_dir(data_root, ("WESAD", "PPG-WESAD")) is None:
+        raise SystemExit("DSPIT_DATA_ROOT does not contain PPG-DaLiA (or PPG-dalia) and WESAD (or PPG-WESAD).")
 
     ref_matlab, dalia_act = load_matlab_ref()
     e2e02_sum = json.loads(E2E02_SUMMARY.read_text(encoding="utf-8"))
@@ -319,7 +330,7 @@ def main():
     }
 
     # Check actual E2E-01 wall_s from e2e_run_*.json for accurate SWD projection
-    e2e01_res = OPT_ROOT.parent / "embedded_e2e_20261124" / "results"
+    e2e01_res = REPO_ROOT / "embedded_e2e_float32" / "results"
     d_w, w_w = [], []
     for tag, grp in (("s1_r1", "d"), ("s2", "d"), ("s3", "d"), ("ws1", "w"), ("ws2", "w")):
         p = e2e01_res / f"e2e_run_{tag}.json"
